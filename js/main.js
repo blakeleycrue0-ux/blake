@@ -68,7 +68,7 @@ const CONFIG = {
   stagger.forEach(function (g) {
     Array.prototype.forEach.call(g.querySelectorAll(":scope > .reveal"), function (el, i) { el.style.setProperty("--i", i); });
   });
-  var targets = document.querySelectorAll(".reveal, .hero__copy, .hero__visual");
+  var targets = document.querySelectorAll(".reveal, .hero__copy, .hero__shots");
   function showAll() { targets.forEach(function (el) { el.classList.add("in", "in-view"); }); countUps(); }
   var counted = false;
   function countUps() {
@@ -126,26 +126,39 @@ const CONFIG = {
   window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
 
-  /* Escenario del hero: parallax suave con el puntero */
-  var stage = $("#stage");
-  if (stage && !reduce && window.matchMedia("(hover: hover)").matches) {
-    stage.parentNode.parentNode.addEventListener("pointermove", function (e) {
-      var r = stage.getBoundingClientRect();
-      stage.style.setProperty("--mx", ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
-      stage.style.setProperty("--my", ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
-    });
-    stage.querySelectorAll(".chip").forEach(function (c) { c.style.setProperty("--d", c.getAttribute("data-depth") + "px"); });
+  /* Capturas del hero: paralaje con el scroll y distancia de recorrido en tarjetas */
+  var shots = $("#shots"), wins = shots ? shots.querySelectorAll(".win") : [];
+  function parallax() {
+    if (reduce || !wins.length) return;
+    var r = shots.getBoundingClientRect(), mid = r.top + r.height / 2 - window.innerHeight / 2;
+    wins.forEach(function (w) { w.style.setProperty("--py", (mid * parseFloat(w.getAttribute("data-speed"))).toFixed(1) + "px"); });
   }
+  function measureShots() {
+    document.querySelectorAll(".shot").forEach(function (s) {
+      var img = s.querySelector("img");
+      if (img) s.style.setProperty("--dist", Math.max(0, img.getBoundingClientRect().height - s.clientHeight) + "px");
+    });
+  }
+  window.addEventListener("scroll", parallax, { passive: true });
+  window.addEventListener("resize", function () { measureShots(); parallax(); });
+  window.addEventListener("load", measureShots);
+  document.querySelectorAll(".shot img").forEach(function (i) { if (i.complete) measureShots(); else i.addEventListener("load", measureShots); });
+  parallax(); measureShots();
+  var mark = $(".contact__mark"), contact = $("#contacto");
+  window.addEventListener("scroll", function () {
+    if (reduce || !mark) return;
+    var r = contact.getBoundingClientRect();
+    mark.style.setProperty("--mk", Math.round(Math.max(-60, Math.min(60, (r.top - window.innerHeight) * 0.08 + 40))));
+  }, { passive: true });
 
-  /* Tarjetas: foco de luz y ligera inclinación */
+  /* Foco de luz en tarjetas de precio */
   if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-    document.querySelectorAll(".card, .work__card").forEach(function (el) {
+    document.querySelectorAll(".card").forEach(function (el) {
       el.addEventListener("pointermove", function (e) {
-        var r = el.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
-        el.style.setProperty("--x", (px * 100) + "%"); el.style.setProperty("--y", (py * 100) + "%");
-        if (!reduce && el.classList.contains("in")) el.style.transform = "perspective(900px) rotateX(" + ((0.5 - py) * 5).toFixed(2) + "deg) rotateY(" + ((px - 0.5) * 6).toFixed(2) + "deg) translateY(-4px)";
+        var r = el.getBoundingClientRect();
+        el.style.setProperty("--x", ((e.clientX - r.left) / r.width * 100) + "%");
+        el.style.setProperty("--y", ((e.clientY - r.top) / r.height * 100) + "%");
       });
-      el.addEventListener("pointerleave", function () { el.style.transform = ""; });
     });
   }
 

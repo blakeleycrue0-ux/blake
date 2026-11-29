@@ -70,67 +70,43 @@
             <a class="btn btn--ghost" href="#precios"><span>Ver precios</span></a>
           </div>
         </div>
-        <div class="hero__visual" aria-hidden="true">
-          <div class="stage" id="stage">
-            <div class="stage__grid"></div>
-            <div class="comet comet--1"><i></i></div>
-            <div class="comet comet--2"><i></i></div>
-            <div class="comet comet--3"><i></i></div>
-            <span class="chip chip--1" data-depth="18">Carta</span>
-            <span class="chip chip--2" data-depth="-14">Horario y ubicación</span>
-            <span class="chip chip--3" data-depth="10">Contacto o reserva</span>
-            <div class="stage__text">
-              <p class="stage__name">Blake Networks</p>
-              <p class="stage__line">Webs a medida · Mallorca</p>
-            </div>
-          </div>
+        <div class="hero__shots" id="shots">
+          <figure class="win win--back" data-speed="0.06">
+            <div class="win__bar"><span>universalgrass.eu</span></div>
+            <img src="assets/universalgrass.jpg" alt="Captura de la web de Universal Grass: portada con fotografía de jardín y formulario de presupuesto" width="1280" height="2600">
+          </figure>
+          <figure class="win win--front" data-speed="-0.04">
+            <div class="win__bar"><span>ffsp.info</span></div>
+            <img src="assets/ffsp.jpg" alt="Captura de la web de Femenino Santa Ponsa CF: portada con titular grande sobre fondo violeta" width="1280" height="2600">
+          </figure>
         </div>
       </div>
     </section>
-
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee__track">
-        <span>Webs a medida</span><b></b><span class="o">Restaurantes</span><b></b><span>Negocios locales</span><b></b><span class="o">Mallorca</span><b></b>
-        <span>Webs a medida</span><b></b><span class="o">Restaurantes</span><b></b><span>Negocios locales</span><b></b><span class="o">Mallorca</span><b></b>
-      </div>
-    </div>
 
     <section class="section" id="servicios" aria-labelledby="servicios-titulo">
       <div class="container">
         <p class="kicker reveal">Servicios</p>
         <h2 class="reveal" id="servicios-titulo">Lo que hacemos</h2>
-        <ul class="cards cards--3 stagger">
-          <li class="card reveal tilt">
-            <span class="card__num">01</span>
+        <ol class="rows stagger">
+          <li class="row reveal">
+            <span class="row__num">01</span>
             <h3>Web para restaurante</h3>
             <p>Carta, horario, ubicación y botón de contacto o reserva. Pensada para móvil.</p>
-            <ul class="ticks">
-              <li>Carta</li>
-              <li>Horario y ubicación</li>
-              <li>Contacto o reserva</li>
-            </ul>
+            <ul class="ticks"><li>Carta</li><li>Horario y ubicación</li><li>Contacto o reserva</li></ul>
           </li>
-          <li class="card reveal tilt">
-            <span class="card__num">02</span>
+          <li class="row reveal">
+            <span class="row__num">02</span>
             <h3>Web para negocio local</h3>
             <p>Presentación, servicios, zona de trabajo y datos de contacto. Sin plantillas genéricas.</p>
-            <ul class="ticks">
-              <li>Presentación</li>
-              <li>Servicios y zona de trabajo</li>
-              <li>Datos de contacto</li>
-            </ul>
+            <ul class="ticks"><li>Presentación</li><li>Servicios y zona de trabajo</li><li>Datos de contacto</li></ul>
           </li>
-          <li class="card reveal tilt">
-            <span class="card__num">03</span>
+          <li class="row reveal">
+            <span class="row__num">03</span>
             <h3>Mantenimiento</h3>
             <p>Actualizaciones, copias de seguridad y cambios de contenido cuando los necesites.</p>
-            <ul class="ticks">
-              <li>Actualizaciones</li>
-              <li>Copias de seguridad</li>
-              <li>Cambios de contenido</li>
-            </ul>
+            <ul class="ticks"><li>Actualizaciones</li><li>Copias de seguridad</li><li>Cambios de contenido</li></ul>
           </li>
-        </ul>
+          </ol>
       </div>
     </section>
 
@@ -152,24 +128,28 @@
           </div>
         </div>
         <ul class="work stagger" id="work-track" tabindex="0" aria-label="Proyectos. Usa las flechas del teclado para desplazarte.">
-          <li class="work__card work__card--navy reveal tilt"><div class="art art--rings"><i></i><i></i><i></i></div>
-            <div class="work__top"></div>
+          <li class="work__card reveal">
+            <a class="shot" href="https://ffsp.info" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <img src="assets/ffsp.jpg" alt="" width="1280" height="2600" loading="lazy">
+            </a>
             <div class="work__body">
               <h3>Femenino Santa Ponsa CF</h3>
               <p>Web y contenido para el club de fútbol femenino.</p>
               <a class="work__link" href="https://ffsp.info" target="_blank" rel="noopener">Ver web <span class="sr-only">de Femenino Santa Ponsa CF (se abre en una pestaña nueva)</span><svg class="ext" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
             </div>
           </li>
-          <li class="work__card work__card--slate reveal tilt"><div class="art art--square"><i></i><i></i></div>
-            <div class="work__top"></div>
+          <li class="work__card reveal">
+            <a class="shot" href="https://universalgrass.eu" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <img src="assets/universalgrass.jpg" alt="" width="1280" height="2600" loading="lazy">
+            </a>
             <div class="work__body">
               <h3>Universal Grass</h3>
               <p>Web de césped artificial en Mallorca.</p>
               <a class="work__link" href="https://universalgrass.eu" target="_blank" rel="noopener">Ver web <span class="sr-only">de Universal Grass (se abre en una pestaña nueva)</span><svg class="ext" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
             </div>
           </li>
-          <li class="work__card work__card--light reveal tilt"><div class="art art--disc"><i></i></div>
-            <div class="work__top"><span class="tag">Demo</span></div>
+          <li class="work__card reveal">
+            <div class="shot shot--demo"><span class="tag">Demo</span><div class="wire" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>
             <div class="work__body">
               <h3>Demo para restaurante</h3>
               <p>Ejemplo de web para restaurante con carta y contacto.</p>
@@ -216,7 +196,8 @@
     </section>
 
     <section class="contact" id="contacto" aria-labelledby="contacto-titulo">
-      <div class="contact__bg" aria-hidden="true"><div class="comet comet--c1"><i></i></div><div class="comet comet--c2"><i></i></div></div>
+      <div class="contact__bg" aria-hidden="true"></div>
+      <p class="contact__mark" aria-hidden="true">Blake Networks</p>
       <div class="container contact__inner">
         <h2 class="reveal" id="contacto-titulo">Pide presupuesto</h2>
         <p class="contact__text reveal">Escríbenos por Instagram y te respondemos con una propuesta.</p>
