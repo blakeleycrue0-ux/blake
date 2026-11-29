@@ -38,7 +38,8 @@
   </div>
 
   <header class="header" id="header">
-    <div class="container header__inner">
+    <div class="container">
+    <div class="header__inner">
       <a class="wordmark" href="#inicio" aria-label="Blake Networks, inicio">Blake Networks</a>
       <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú" hidden>
         <span class="menu-toggle__bars" aria-hidden="true"></span>
@@ -53,35 +54,53 @@
         <a class="btn btn--primary btn--sm" href="#contacto">Pide presupuesto</a>
       </nav>
     </div>
+    </div>
   </header>
+  <div class="progress" id="progress" aria-hidden="true"></div>
 
   <main id="contenido">
     <section class="hero" id="inicio">
       <div class="container hero__grid">
         <div class="hero__copy">
           <p class="kicker">Diseño y desarrollo web en Mallorca</p>
-          <h1>Webs a medida para restaurantes y negocios de Mallorca.</h1>
+          <h1>Webs a medida para <span class="dim">restaurantes y negocios de Mallorca.</span></h1>
           <p class="lead">Diseño y desarrollo. Una web rápida, clara y pensada para que te escriban clientes.</p>
           <div class="actions">
-            <a class="btn btn--primary" href="#contacto">Pide presupuesto</a>
-            <a class="btn btn--ghost" href="#precios">Ver precios</a>
+            <a class="btn btn--primary" href="#contacto"><span>Pide presupuesto</span><svg class="btn__arrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a class="btn btn--ghost" href="#precios"><span>Ver precios</span></a>
           </div>
         </div>
         <div class="hero__visual" aria-hidden="true">
-          <div class="frame">
-            <p class="frame__name">Blake Networks</p>
-            <p class="frame__line">Webs a medida · Mallorca</p>
+          <div class="stage" id="stage">
+            <div class="stage__grid"></div>
+            <div class="comet comet--1"><i></i></div>
+            <div class="comet comet--2"><i></i></div>
+            <div class="comet comet--3"><i></i></div>
+            <span class="chip chip--1" data-depth="18">Carta</span>
+            <span class="chip chip--2" data-depth="-14">Horario y ubicación</span>
+            <span class="chip chip--3" data-depth="10">Contacto o reserva</span>
+            <div class="stage__text">
+              <p class="stage__name">Blake Networks</p>
+              <p class="stage__line">Webs a medida · Mallorca</p>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Webs a medida</span><b></b><span class="o">Restaurantes</span><b></b><span>Negocios locales</span><b></b><span class="o">Mallorca</span><b></b>
+        <span>Webs a medida</span><b></b><span class="o">Restaurantes</span><b></b><span>Negocios locales</span><b></b><span class="o">Mallorca</span><b></b>
+      </div>
+    </div>
+
     <section class="section" id="servicios" aria-labelledby="servicios-titulo">
       <div class="container">
-        <p class="kicker">Servicios</p>
-        <h2 id="servicios-titulo">Lo que hacemos</h2>
-        <ul class="cards cards--3">
-          <li class="card">
+        <p class="kicker reveal">Servicios</p>
+        <h2 class="reveal" id="servicios-titulo">Lo que hacemos</h2>
+        <ul class="cards cards--3 stagger">
+          <li class="card reveal tilt">
             <span class="card__num">01</span>
             <h3>Web para restaurante</h3>
             <p>Carta, horario, ubicación y botón de contacto o reserva. Pensada para móvil.</p>
@@ -91,7 +110,7 @@
               <li>Contacto o reserva</li>
             </ul>
           </li>
-          <li class="card">
+          <li class="card reveal tilt">
             <span class="card__num">02</span>
             <h3>Web para negocio local</h3>
             <p>Presentación, servicios, zona de trabajo y datos de contacto. Sin plantillas genéricas.</p>
@@ -101,7 +120,7 @@
               <li>Datos de contacto</li>
             </ul>
           </li>
-          <li class="card">
+          <li class="card reveal tilt">
             <span class="card__num">03</span>
             <h3>Mantenimiento</h3>
             <p>Actualizaciones, copias de seguridad y cambios de contenido cuando los necesites.</p>
@@ -115,7 +134,8 @@
       </div>
     </section>
 
-    <section class="section section--tight-top" id="trabajos" aria-labelledby="trabajos-titulo">
+    <section class="section section--works" id="trabajos" aria-labelledby="trabajos-titulo">
+      <div class="bigtype" id="bigtype" aria-hidden="true"><span>Proyectos recientes</span><span>Proyectos recientes</span></div>
       <div class="container">
         <div class="section-head">
           <div>
@@ -131,8 +151,8 @@
             </button>
           </div>
         </div>
-        <ul class="work" id="work-track" tabindex="0" aria-label="Proyectos. Usa las flechas del teclado para desplazarte.">
-          <li class="work__card work__card--navy">
+        <ul class="work stagger" id="work-track" tabindex="0" aria-label="Proyectos. Usa las flechas del teclado para desplazarte.">
+          <li class="work__card work__card--navy reveal tilt"><div class="art art--rings"><i></i><i></i><i></i></div>
             <div class="work__top"></div>
             <div class="work__body">
               <h3>Femenino Santa Ponsa CF</h3>
@@ -140,7 +160,7 @@
               <a class="work__link" href="https://ffsp.info" target="_blank" rel="noopener">Ver web <span class="sr-only">de Femenino Santa Ponsa CF (se abre en una pestaña nueva)</span><svg class="ext" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
             </div>
           </li>
-          <li class="work__card work__card--slate">
+          <li class="work__card work__card--slate reveal tilt"><div class="art art--square"><i></i><i></i></div>
             <div class="work__top"></div>
             <div class="work__body">
               <h3>Universal Grass</h3>
@@ -148,7 +168,7 @@
               <a class="work__link" href="https://universalgrass.eu" target="_blank" rel="noopener">Ver web <span class="sr-only">de Universal Grass (se abre en una pestaña nueva)</span><svg class="ext" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
             </div>
           </li>
-          <li class="work__card work__card--light">
+          <li class="work__card work__card--light reveal tilt"><div class="art art--disc"><i></i></div>
             <div class="work__top"><span class="tag">Demo</span></div>
             <div class="work__body">
               <h3>Demo para restaurante</h3>
@@ -161,10 +181,10 @@
 
     <section class="section" id="precios" aria-labelledby="precios-titulo">
       <div class="container">
-        <p class="kicker">Precios</p>
-        <h2 id="precios-titulo">Precios claros, sin sorpresas</h2>
+        <p class="kicker reveal">Precios</p>
+        <h2 class="reveal" id="precios-titulo">Precios claros, sin sorpresas</h2>
         <div class="cards cards--2">
-          <article class="card card--price">
+          <article class="card card--price card--soft reveal">
             <h3>Web sencilla de restaurante</h3>
             <div class="price-head">
               <p class="price" data-price="web">desde&nbsp;400&nbsp;€</p>
@@ -176,9 +196,9 @@
               <li>Puesta en marcha</li>
               <li>Adaptación a móvil</li>
             </ul>
-            <a class="btn btn--primary" href="#contacto">Pide presupuesto</a>
+            <a class="btn btn--primary" href="#contacto"><span>Pide presupuesto</span><svg class="btn__arrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </article>
-          <article class="card card--price">
+          <article class="card card--price card--dark reveal">
             <h3>Mantenimiento mensual</h3>
             <div class="price-head">
               <p class="price" data-price="maintenance">25&nbsp;€&nbsp;/&nbsp;mes</p>
@@ -189,17 +209,18 @@
               <li>Copias de seguridad</li>
               <li>Cambios de contenido básicos</li>
             </ul>
-            <a class="btn btn--primary" href="#contacto">Pide presupuesto</a>
+            <a class="btn btn--primary" href="#contacto"><span>Pide presupuesto</span><svg class="btn__arrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </article>
         </div>
       </div>
     </section>
 
     <section class="contact" id="contacto" aria-labelledby="contacto-titulo">
+      <div class="contact__bg" aria-hidden="true"><div class="comet comet--c1"><i></i></div><div class="comet comet--c2"><i></i></div></div>
       <div class="container contact__inner">
-        <h2 id="contacto-titulo">Pide presupuesto</h2>
-        <p class="contact__text">Escríbenos por Instagram y te respondemos con una propuesta.</p>
-        <a class="btn btn--primary btn--lg" data-instagram href="https://www.instagram.com/blake.networks/" target="_blank" rel="noopener">Escríbenos por Instagram <span class="sr-only">(se abre en una pestaña nueva)</span></a>
+        <h2 class="reveal" id="contacto-titulo">Pide presupuesto</h2>
+        <p class="contact__text reveal">Escríbenos por Instagram y te respondemos con una propuesta.</p>
+        <a class="btn btn--primary btn--lg reveal" data-instagram href="https://www.instagram.com/blake.networks/" target="_blank" rel="noopener"><span>Escríbenos por Instagram<span class="sr-only"> (se abre en una pestaña nueva)</span></span><svg class="btn__arrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <p class="contact__email" id="contact-email" hidden><a id="contact-email-link" href="#"></a></p>
       </div>
     </section>
