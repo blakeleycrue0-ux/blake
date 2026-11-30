@@ -1,0 +1,184 @@
+/* ==========================================================================
+   Blake Networks v2 · JavaScript
+   La web se ve completa sin JS; esto solo añade mejoras.
+   ========================================================================== */
+
+/* ----- Configuración editable ----- */
+const CONFIG = {
+  // Dirección que recibe el formulario. Vacía = modo de prueba (no se envía nada).
+  // Opciones: Netlify Forms ("/") o una función propia. Ver README.md.
+  formEndpoint: "",
+  formFormat: "json", // "json" (Supabase, funciones propias) o "urlencoded" (Netlify Forms)
+  instagram: "https://www.instagram.com/blake.networks/",
+  email: "" // Vacío = se muestra el marcador [PENDIENTE]
+};
+
+(function () {
+  "use strict";
+  var $ = function (s, c) { return (c || document).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+
+  /* ----- Cabecera: sombra y desenfoque solo tras hacer scroll ----- */
+  var header = $("#header");
+  function onScroll() { header.classList.toggle("is-scrolled", window.scrollY > 8); }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  /* ----- Menú móvil con foco atrapado ----- */
+  var btn = $("#menu-btn"), nav = $("#menu");
+  var mq = window.matchMedia("(max-width: 899px)");
+  btn.hidden = false;
+  function focusables() { return [btn].concat($$("a[href]", nav)); }
+  function setMenu(open) {
+    nav.classList.toggle("is-open", open);
+    document.body.classList.toggle("menu-open", open);
+    btn.setAttribute("aria-expanded", String(open));
+    btn.querySelector(".menu-btn__label").textContent = open ? "Cerrar" : "Menú";
+    if (open) { var f = $("a", nav); if (f) f.focus(); }
+  }
+  btn.addEventListener("click", function () { setMenu(!nav.classList.contains("is-open")); });
+  nav.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
+  document.addEventListener("keydown", function (e) {
+    if (!nav.classList.contains("is-open")) return;
+    if (e.key === "Escape") { setMenu(false); btn.focus(); return; }
+    if (e.key !== "Tab") return;
+    var f = focusables(), first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+  var onMq = function () { if (!mq.matches) setMenu(false); };
+  if (mq.addEventListener) mq.addEventListener("change", onMq); else mq.addListener(onMq);
+
+  /* ----- Maqueta del hero: pestañas accesibles (flechas, Inicio, Fin) ----- */
+  var tabs = $$(".demo__tab");
+  function selectTab(tab, focus) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute("aria-selected", String(on));
+      t.tabIndex = on ? 0 : -1;
+      $("#" + t.getAttribute("aria-controls")).hidden = !on;
+    });
+    if (focus) tab.focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { selectTab(t, false); });
+    t.addEventListener("keydown", function (e) {
+      var n = null;
+      if (e.key === "ArrowRight") n = tabs[(i + 1) % tabs.length];
+      else if (e.key === "ArrowLeft") n = tabs[(i - 1 + tabs.length) % tabs.length];
+      else if (e.key === "Home") n = tabs[0];
+      else if (e.key === "End") n = tabs[tabs.length - 1];
+      if (n) { e.preventDefault(); selectTab(n, true); }
+    });
+  });
+
+  /* ----- Aparición al hacer scroll (12 px y opacidad, 480 ms) -----
+     Respaldo: si el observador no actúa en 1,5 s, se muestra todo. */
+  var reveals = $$("[data-reveal]");
+  function showAll() { reveals.forEach(function (el) { el.classList.add("is-in"); }); }
+  if ("IntersectionObserver" in window && reveals.length) {
+    var observerAlive = false;
+    var io = new IntersectionObserver(function (entries) {
+      observerAlive = true;
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
+    reveals.forEach(function (el) { io.observe(el); });
+    window.setTimeout(function () { if (!observerAlive) showAll(); }, 1500);
+  } else { showAll(); }
+
+  /* ----- Formulario: validación en tiempo real y estados ----- */
+  var form = $("#form");
+  if (form) {
+    var submitBtn = $("#form-submit"), notice = $("#form-notice"), done = $("#form-done");
+    var submitLabel = submitBtn.textContent;
+    submitBtn.disabled = false;
+    var rules = {
+      nombre: function (v) { return v.trim().length >= 2 ? "" : "Dinos tu nombre."; },
+      contacto: function (v) {
+        v = v.trim();
+        var email = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+        var phone = /^\d{9,15}$/.test(v.replace(/[\s().+-]/g, ""));
+        return email || phone ? "" : "Escribe un email válido o un teléfono de al menos 9 cifras.";
+      },
+      tipo: function (v) { return v ? "" : "Elige el tipo de negocio."; },
+      presupuesto: function (v) { return v ? "" : "Elige una opción."; },
+      privacidad: function (v, el) { return el.checked ? "" : "Necesitamos que aceptes la política de privacidad."; }
+    };
+    var names = Object.keys(rules);
+    function check(name) {
+      var el = form.elements[name], err = $("#e-" + name);
+      var msg = rules[name](el.value || "", el);
+      err.textContent = msg; err.hidden = !msg;
+      el.setAttribute("aria-invalid", msg ? "true" : "false");
+      return !msg;
+    }
+    names.forEach(function (n) {
+      var el = form.elements[n];
+      el.addEventListener("blur", function () { if (el.type !== "checkbox") check(n); });
+      var live = function () { if (el.getAttribute("aria-invalid") === "true") check(n); };
+      el.addEventListener("input", live);
+      el.addEventListener("change", function () { if (el.type === "checkbox" || el.tagName === "SELECT") check(n); else live(); });
+    });
+    function say(kind, text) {
+      notice.className = "form__notice form__notice--" + kind;
+      notice.textContent = text; notice.hidden = false;
+    }
+    function setSending(on) {
+      submitBtn.disabled = on;
+      submitBtn.textContent = on ? "Enviando…" : submitLabel;
+      submitBtn.setAttribute("aria-busy", String(on));
+      form.classList.toggle("is-sending", on);
+    }
+    function showDone() {
+      form.hidden = true; done.hidden = false; done.focus();
+    }
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      notice.hidden = true;
+      if (form.elements.web.value) { showDone(); return; } // bot: se finge éxito y no se envía
+      var bad = names.filter(function (n) { return !check(n); });
+      if (bad.length) {
+        say("error", "Revisa los campos marcados.");
+        form.elements[bad[0]].focus();
+        return;
+      }
+      if (!CONFIG.formEndpoint) {
+        say("info", "Modo de prueba: el formulario todavía no está conectado. No se ha enviado nada.");
+        return;
+      }
+      var data = {
+        nombre: form.elements.nombre.value.trim(), contacto: form.elements.contacto.value.trim(),
+        tipo: form.elements.tipo.value, presupuesto: form.elements.presupuesto.value,
+        mensaje: form.elements.mensaje.value.trim(), privacidad: true
+      };
+      var headers, body;
+      if (CONFIG.formFormat === "urlencoded") {
+        headers = { "Content-Type": "application/x-www-form-urlencoded" };
+        body = new URLSearchParams(Object.assign({ "form-name": "presupuesto" }, data)).toString();
+      } else {
+        headers = { "Content-Type": "application/json" };
+        body = JSON.stringify(data);
+      }
+      var ctl = ("AbortController" in window) ? new AbortController() : null;
+      var timer = window.setTimeout(function () { if (ctl) ctl.abort(); }, 12000);
+      setSending(true);
+      fetch(CONFIG.formEndpoint, { method: "POST", headers: headers, body: body, signal: ctl ? ctl.signal : undefined })
+        .then(function (r) { if (!r.ok) throw new Error("http " + r.status); showDone(); })
+        .catch(function () { say("error", "No se ha podido enviar. Inténtalo de nuevo o escríbenos por Instagram."); })
+        .then(function () { window.clearTimeout(timer); setSending(false); });
+    });
+  }
+
+  /* ----- Enlaces y datos desde CONFIG ----- */
+  $$("[data-instagram]").forEach(function (a) { if (CONFIG.instagram) a.href = CONFIG.instagram; });
+  if (CONFIG.email) {
+    ["#contact-email", "#footer-email"].forEach(function (sel) {
+      var el = $(sel); if (!el) return;
+      var a = document.createElement("a"); a.href = "mailto:" + CONFIG.email; a.textContent = CONFIG.email;
+      el.textContent = "Email: "; el.appendChild(a);
+    });
+  }
+  var year = $("#year"); if (year) year.textContent = new Date().getFullYear();
+})();
