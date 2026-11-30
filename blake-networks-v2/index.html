@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Blake Networks | Diseño web en Mallorca para negocios</title>
   <meta name="description" content="Webs para restaurantes, tiendas y servicios de Mallorca, con precio cerrado desde 400 €. Diseño y desarrollo a medida, pensado para el móvil. Pide presupuesto.">
-  <meta name="theme-color" content="#F6F1E7">
+  <meta name="theme-color" content="#F2F8F8">
   <link rel="canonical" href="https://websfgh.netlify.app/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_ES">
@@ -15,8 +15,7 @@
   <meta property="og:url" content="https://websfgh.netlify.app/">
   <meta name="twitter:card" content="summary">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/styles.css">
   <script>document.documentElement.classList.add('js');</script>
   <script type="application/ld+json">
@@ -98,11 +97,21 @@
   </script>
 </head>
 <body>
+  <!-- Logo de Blake Networks (siete elipses), definido una vez y reutilizado -->
+  <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+    <symbol id="logo-mark" viewBox="0 0 310 370">
+      <ellipse cx="97.6" cy="113.3" rx="102.6" ry="62.1" transform="rotate(57.2 97.6 113.3)"/><ellipse cx="83.1" cy="274.8" rx="64.5" ry="49.8" transform="rotate(-177 83.1 274.8)"/><ellipse cx="223.8" cy="128.6" rx="61.2" ry="31.6" transform="rotate(86.5 223.8 128.6)"/><ellipse cx="194.2" cy="241.1" rx="34.9" ry="27.3" transform="rotate(103.2 194.2 241.1)"/><ellipse cx="172" cy="323.6" rx="30.6" ry="20.8" transform="rotate(136.1 172 323.6)"/><ellipse cx="255" cy="221" rx="29.1" ry="15.7" transform="rotate(103.6 255 221)"/><ellipse cx="230.7" cy="290.1" rx="23.6" ry="12.1" transform="rotate(119.9 230.7 290.1)"/>
+    </symbol>
+  </svg>
+
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
   <header class="header" id="header">
     <div class="container header__inner">
-      <a class="logo" href="#inicio" aria-label="Blake Networks, inicio">Blake Networks</a>
+      <a class="logo" href="#inicio" aria-label="Blake Networks, inicio">
+        <svg class="logo__mark" viewBox="0 0 310 370" aria-hidden="true"><use href="#logo-mark"/></svg>
+        <span>Blake Networks</span>
+      </a>
       <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu" hidden>
         <span class="menu-btn__label">Menú</span>
         <span class="menu-btn__bars" aria-hidden="true"></span>
@@ -122,122 +131,47 @@
   <main id="contenido">
     <!-- ============ HERO ============ -->
     <section class="hero" id="inicio" aria-labelledby="hero-titulo">
-      <div class="container">
-        <p class="eyebrow">Diseño web en Mallorca</p>
-        <h1 id="hero-titulo" class="hero__title">Webs para negocios de Mallorca <em>que hacen que te escriban.</em></h1>
+      <div class="hero__bg" aria-hidden="true">
+        <svg class="hero__mark" viewBox="0 0 310 370" focusable="false">
+          <g class="mk mk1"><ellipse cx="97.6" cy="113.3" rx="102.6" ry="62.1" transform="rotate(57.2 97.6 113.3)"/></g>
+          <g class="mk mk2"><ellipse cx="83.1" cy="274.8" rx="64.5" ry="49.8" transform="rotate(-177 83.1 274.8)"/></g>
+          <g class="mk mk3"><ellipse cx="223.8" cy="128.6" rx="61.2" ry="31.6" transform="rotate(86.5 223.8 128.6)"/></g>
+          <g class="mk mk4"><ellipse cx="194.2" cy="241.1" rx="34.9" ry="27.3" transform="rotate(103.2 194.2 241.1)"/></g>
+          <g class="mk mk5"><ellipse cx="172" cy="323.6" rx="30.6" ry="20.8" transform="rotate(136.1 172 323.6)"/></g>
+          <g class="mk mk6"><ellipse cx="255" cy="221" rx="29.1" ry="15.7" transform="rotate(103.6 255 221)"/></g>
+          <g class="mk mk7"><ellipse cx="230.7" cy="290.1" rx="23.6" ry="12.1" transform="rotate(119.9 230.7 290.1)"/></g>
+        </svg>
+      </div>
 
-        <div class="hero__grid">
-          <div class="hero__text">
-            <p class="lead">Diseñamos y programamos webs para restaurantes, tiendas y servicios de la isla. Rápidas, claras en el móvil y con precio cerrado desde 400&nbsp;€.</p>
-            <div class="actions">
-              <a class="btn btn--primary" href="#presupuesto">Pide presupuesto</a>
-              <a class="btn btn--ghost" href="#trabajo">Ver trabajos</a>
-            </div>
-            <ul class="facts">
-              <li>Precio cerrado antes de empezar</li>
-              <li>Pensada primero para el móvil</li>
-              <li>La web y el dominio son tuyos</li>
-            </ul>
+      <div class="container hero__grid">
+        <div class="hero__text">
+          <p class="eyebrow">Diseño web en Mallorca</p>
+          <h1 id="hero-titulo" class="hero__title">Webs para negocios de Mallorca <em>que hacen que te escriban.</em></h1>
+          <p class="lead">Diseñamos y programamos webs para restaurantes, tiendas y servicios de la isla. Rápidas, claras en el móvil y con precio cerrado desde 400&nbsp;€.</p>
+          <div class="actions">
+            <a class="btn btn--primary" href="#presupuesto"><span>Pide presupuesto</span><svg class="btn__arrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a class="btn btn--ghost" href="#trabajo">Ver trabajos</a>
           </div>
+          <ul class="facts">
+            <li>Precio cerrado antes de empezar</li>
+            <li>Pensada primero para el móvil</li>
+            <li>La web y el dominio son tuyos</li>
+          </ul>
+        </div>
 
-          <div class="demo" id="ejemplo">
-            <div class="demo__head">
-              <p class="demo__title">Así quedaría tu web</p>
-              <div class="demo__tabs" role="tablist" aria-label="Tipo de negocio del ejemplo">
-                <button class="demo__tab" role="tab" id="tab-rest" aria-controls="panel-rest" aria-selected="true" type="button">Restaurante</button>
-                <button class="demo__tab" role="tab" id="tab-cafe" aria-controls="panel-cafe" aria-selected="false" tabindex="-1" type="button">Cafetería</button>
-                <button class="demo__tab" role="tab" id="tab-serv" aria-controls="panel-serv" aria-selected="false" tabindex="-1" type="button">Servicios</button>
-              </div>
-            </div>
-
-            <div class="demo__stage">
-              <!-- Restaurante -->
-              <div class="demo__panel" role="tabpanel" id="panel-rest" aria-labelledby="tab-rest" tabindex="0">
-                <div role="img" aria-label="Ejemplo de web de restaurante: portada con el nombre, botones para reservar y ver la carta, horario y ubicación. Versión de ordenador y de móvil.">
-                  <div class="browser" aria-hidden="true">
-                    <div class="browser__bar"><span>tunegocio.es</span></div>
-                    <div class="site site--rest">
-                      <div class="site__nav"><b>Casa Ejemplo</b><span>Carta</span><span>Horario</span><span>Dónde estamos</span><i>Reservar</i></div>
-                      <div class="site__hero">
-                        <p class="site__kicker">Cocina de temporada</p>
-                        <p class="site__title">Mesa para <em>esta noche</em></p>
-                        <p class="site__btns"><i>Reservar mesa</i><u>Ver la carta</u></p>
-                      </div>
-                      <div class="site__cols">
-                        <div><b>Hoy</b><span>Entrante del día</span><span>Arroz de temporada</span><span>Postre casero</span></div>
-                        <div><b>Horario</b><span>Comidas</span><span>Cenas</span></div>
-                        <div><b>Dónde</b><span>Calle de Ejemplo, 1</span><span>Cómo llegar</span></div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="phone" aria-hidden="true">
-                    <div class="site site--rest site--mobile">
-                      <div class="site__nav"><b>Casa Ejemplo</b></div>
-                      <div class="site__hero"><p class="site__title">Mesa para <em>esta noche</em></p><p class="site__btns"><i>Reservar</i><u>Carta</u></p></div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <!-- Cafetería -->
-              <div class="demo__panel" role="tabpanel" id="panel-cafe" aria-labelledby="tab-cafe" tabindex="0" hidden>
-                <div role="img" aria-label="Ejemplo de web de cafetería: portada con desayunos y café, botones para ver la carta y cómo llegar. Versión de ordenador y de móvil.">
-                  <div class="browser" aria-hidden="true">
-                    <div class="browser__bar"><span>tunegocio.es</span></div>
-                    <div class="site site--cafe">
-                      <div class="site__nav"><b>Café Ejemplo</b><span>Carta</span><span>Horario</span><span>Dónde estamos</span><i>Cómo llegar</i></div>
-                      <div class="site__hero">
-                        <p class="site__kicker">Desayunos y café</p>
-                        <p class="site__title">Empieza el día <em>sin prisa</em></p>
-                        <p class="site__btns"><i>Ver la carta</i><u>Cómo llegar</u></p>
-                      </div>
-                      <div class="site__cols">
-                        <div><b>Desayunos</b><span>Tostadas</span><span>Bollería</span><span>Café</span></div>
-                        <div><b>Horario</b><span>Mañanas</span><span>Tardes</span></div>
-                        <div><b>Dónde</b><span>Calle de Ejemplo, 2</span><span>Cómo llegar</span></div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="phone" aria-hidden="true">
-                    <div class="site site--cafe site--mobile">
-                      <div class="site__nav"><b>Café Ejemplo</b></div>
-                      <div class="site__hero"><p class="site__title">Empieza el día <em>sin prisa</em></p><p class="site__btns"><i>Carta</i><u>Llegar</u></p></div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <!-- Servicios -->
-              <div class="demo__panel" role="tabpanel" id="panel-serv" aria-labelledby="tab-serv" tabindex="0" hidden>
-                <div role="img" aria-label="Ejemplo de web de servicios: portada con lo que se hace, zona de trabajo y botón para pedir presupuesto. Versión de ordenador y de móvil.">
-                  <div class="browser" aria-hidden="true">
-                    <div class="browser__bar"><span>tunegocio.es</span></div>
-                    <div class="site site--serv">
-                      <div class="site__nav"><b>Servicios Ejemplo</b><span>Qué hacemos</span><span>Zona</span><span>Contacto</span><i>Pedir presupuesto</i></div>
-                      <div class="site__hero">
-                        <p class="site__kicker">Reformas y reparaciones</p>
-                        <p class="site__title">Trabajo bien hecho, <em>cerca de ti</em></p>
-                        <p class="site__btns"><i>Pedir presupuesto</i><u>Llamar</u></p>
-                      </div>
-                      <div class="site__cols">
-                        <div><b>Qué hacemos</b><span>Reparaciones</span><span>Reformas</span><span>Instalaciones</span></div>
-                        <div><b>Zona</b><span>Palma</span><span>Alrededores</span></div>
-                        <div><b>Contacto</b><span>Teléfono</span><span>Formulario</span></div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="phone" aria-hidden="true">
-                    <div class="site site--serv site--mobile">
-                      <div class="site__nav"><b>Servicios Ejemplo</b></div>
-                      <div class="site__hero"><p class="site__title">Trabajo bien hecho, <em>cerca de ti</em></p><p class="site__btns"><i>Presupuesto</i><u>Llamar</u></p></div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <p class="demo__note"><span class="chip">Ejemplo</span> Maquetado por Blake Networks. No es un cliente real.</p>
-          </div>
+        <div class="shots" id="shots">
+          <figure class="win win--back">
+            <div class="win__bar"><span>universalgrass.eu</span></div>
+            <img src="assets/img/trabajo-universalgrass.webp" width="960" height="1950" alt="Captura de la web de Universal Grass: fotografía de un jardín con césped, el titular «Hay un lugar para el verde» y un formulario de presupuesto.">
+          </figure>
+          <figure class="win win--front">
+            <div class="win__bar"><span>ffsp.info</span></div>
+            <img src="assets/img/trabajo-ffsp.webp" width="960" height="1950" alt="Captura de la web de Femenino Santa Ponça CF: el nombre del club en letras muy grandes sobre fondo violeta.">
+          </figure>
         </div>
       </div>
     </section>
+
     <!-- ============ SERVICIOS ============ -->
     <section class="section" id="servicios" aria-labelledby="servicios-titulo">
       <div class="container">
@@ -249,6 +183,7 @@
 
         <div class="packages">
           <article class="pack pack--main on-dark" data-reveal>
+            <svg class="pack__mark" viewBox="0 0 310 370" aria-hidden="true"><use href="#logo-mark"/></svg>
             <header class="pack__head">
               <p class="pack__tag">Para restaurantes, bares y cafeterías</p>
               <h3>Web para restaurante</h3>
@@ -283,7 +218,7 @@
             <header class="pack__head">
               <p class="pack__tag">Para tiendas, talleres, clínicas y servicios</p>
               <h3>Web para negocio local</h3>
-              <p class="pack__price"><span class="pending">[PENDIENTE] Precio por definir</span><span class="pack__terms">Plazo orientativo: 2 a 4 semanas</span></p>
+              <p class="pack__price"><span class="price price--text">Presupuesto a medida</span><span class="pack__terms">Plazo orientativo: 2 a 4 semanas</span></p>
             </header>
             <p class="pack__lead">Para quien quiere explicar qué hace y que lo llamen.</p>
             <h4>Incluye</h4>
@@ -321,7 +256,7 @@
     </section>
 
     <!-- ============ CÓMO TRABAJAMOS ============ -->
-    <section class="section section--sunken" id="proceso" aria-labelledby="proceso-titulo">
+    <section class="section section--tint" id="proceso" aria-labelledby="proceso-titulo">
       <div class="container proceso">
         <div class="proceso__head" data-reveal>
           <p class="eyebrow">Cómo trabajamos</p>
@@ -373,6 +308,7 @@
         <p class="proceso__cta" data-reveal><a class="btn btn--primary" href="#presupuesto">Pide presupuesto</a></p>
       </div>
     </section>
+
     <!-- ============ TRABAJO ============ -->
     <section class="section" id="trabajo" aria-labelledby="trabajo-titulo">
       <div class="container">
@@ -390,7 +326,7 @@
             <div class="work__info">
               <h3>Femenino Santa Ponça CF</h3>
               <p>Web y contenido para el club de fútbol femenino.</p>
-              <a class="work__link" href="https://ffsp.info" target="_blank" rel="noopener">Ver web<span class="sr-only"> de Femenino Santa Ponça CF (se abre en una pestaña nueva)</span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.5 10.5l7-7M4.5 3.5h6v6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              <a class="work__link" href="https://ffsp.info" target="_blank" rel="noopener">Ver web<span class="sr-only"> de Femenino Santa Ponça CF (se abre en una pestaña nueva)</span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.5 10.5l7-7M4.5 3.5h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
             </div>
           </li>
           <li class="work work--b" data-reveal>
@@ -400,30 +336,21 @@
             <div class="work__info">
               <h3>Universal Grass</h3>
               <p>Web de césped artificial en Mallorca.</p>
-              <a class="work__link" href="https://universalgrass.eu" target="_blank" rel="noopener">Ver web<span class="sr-only"> de Universal Grass (se abre en una pestaña nueva)</span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.5 10.5l7-7M4.5 3.5h6v6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              <a class="work__link" href="https://universalgrass.eu" target="_blank" rel="noopener">Ver web<span class="sr-only"> de Universal Grass (se abre en una pestaña nueva)</span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.5 10.5l7-7M4.5 3.5h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
             </div>
           </li>
-          <li class="work work--c" data-reveal>
-            <div class="work__shot work__shot--empty">
-              <span class="pending">[PENDIENTE]</span>
-              <p class="work__empty-title">Aquí irá un caso real</p>
-              <p class="work__empty-text">Nombre del cliente, captura de la web y qué hicimos.</p>
-            </div>
-          </li>
-          <li class="work work--d" data-reveal>
-            <div class="work__shot work__shot--empty">
-              <span class="pending">[PENDIENTE]</span>
-              <p class="work__empty-title">Aquí irá un caso real</p>
-              <p class="work__empty-text">Nombre del cliente, captura de la web y qué hicimos.</p>
-            </div>
+          <li class="work work--c on-dark" data-reveal>
+            <svg class="work__mark" viewBox="0 0 310 370" aria-hidden="true"><use href="#logo-mark"/></svg>
+            <h3>¿Quieres ser el próximo?</h3>
+            <p>Cuéntanos qué necesitas y te respondemos con una propuesta y un precio cerrado.</p>
+            <a class="btn btn--primary" href="#presupuesto">Pide presupuesto</a>
           </li>
         </ul>
-        <p class="works__cta" data-reveal>¿Quieres ser el próximo? <a href="#presupuesto">Pide presupuesto</a></p>
       </div>
     </section>
 
     <!-- ============ PRECIOS ============ -->
-    <section class="section section--sunken" id="precios" aria-labelledby="precios-titulo">
+    <section class="section section--tint" id="precios" aria-labelledby="precios-titulo">
       <div class="container">
         <div class="section-head" data-reveal>
           <p class="eyebrow">Precios</p>
@@ -446,7 +373,7 @@
               <tr>
                 <th scope="row">Precio</th>
                 <td data-label="Web para restaurante"><span class="ptable__price">desde 400&nbsp;€</span></td>
-                <td data-label="Web para negocio local"><span class="pending">[PENDIENTE]</span></td>
+                <td data-label="Web para negocio local"><span class="ptable__price ptable__price--text">Presupuesto a medida</span></td>
                 <td data-label="Mantenimiento"><span class="ptable__price">25&nbsp;€ al mes</span></td>
               </tr>
               <tr>
@@ -481,18 +408,17 @@
           <div class="note" data-reveal>
             <h3>Se paga aparte, solo si lo necesitas</h3>
             <ul class="list list--yes">
-              <li>Dominio: una vez al año, a tu nombre. Importe <span class="pending">[PENDIENTE]</span></li>
+              <li>Dominio: una vez al año, a tu nombre</li>
               <li>Fotografía profesional</li>
               <li>Traducciones a otros idiomas</li>
               <li>Textos largos</li>
             </ul>
           </div>
           <div class="note" data-reveal>
-            <h3>Antes de pagar</h3>
+            <h3>Antes de empezar</h3>
             <ul class="list list--yes">
               <li>Recibes siempre el presupuesto por escrito y cerrado.</li>
-              <li>Forma de pago: <span class="pending">[PENDIENTE]</span></li>
-              <li>¿Los precios llevan IVA? <span class="pending">[PENDIENTE]</span></li>
+              <li>Si algo no está incluido, te lo decimos antes de que lo aceptes.</li>
             </ul>
           </div>
         </div>
@@ -535,7 +461,7 @@
           </details>
           <details>
             <summary>¿Y si no me gusta el diseño?</summary>
-            <p>Te enseñamos la web en un enlace privado antes de publicar nada, con una ronda de cambios incluida. Si después sigue sin convencerte, lo hablamos. Política exacta de devolución: <span class="pending">[PENDIENTE]</span></p>
+            <p>Te enseñamos la web en un enlace privado antes de publicar nada, con una ronda de cambios incluida. Si después sigue sin convencerte, lo hablamos.</p>
           </details>
           <details>
             <summary>¿Tengo que tener los textos y las fotos listos?</summary>
@@ -545,23 +471,19 @@
       </div>
     </section>
 
-    <!-- ============ QUIÉN ESTÁ DETRÁS ============ -->
-    <section class="section section--sunken" id="equipo" aria-labelledby="equipo-titulo">
-      <div class="container about">
-        <div class="about__photo" data-reveal>
-          <span class="pending">[PENDIENTE] Foto</span>
-        </div>
-        <div class="about__text" data-reveal>
-          <p class="eyebrow">Quién está detrás</p>
-          <h2 id="equipo-titulo">Un estudio pequeño, de aquí.</h2>
-          <p class="section-intro">Blake Networks diseña y programa webs para negocios de Mallorca.</p>
-          <p class="about__name"><span class="pending">[PENDIENTE] Nombre y apellidos</span></p>
-          <p class="about__bio"><span class="pending">[PENDIENTE]</span> Dos o tres líneas: quién eres, desde cuándo trabajas en Mallorca y con qué tipo de negocios.</p>
-        </div>
-      </div>
-    </section>
     <!-- ============ PRESUPUESTO (FORMULARIO) ============ -->
     <section class="section section--dark on-dark" id="presupuesto" aria-labelledby="presupuesto-titulo">
+      <div class="dark__bg" aria-hidden="true">
+        <svg class="dark__mark" viewBox="0 0 310 370" focusable="false">
+          <g class="mk mk1"><ellipse cx="97.6" cy="113.3" rx="102.6" ry="62.1" transform="rotate(57.2 97.6 113.3)"/></g>
+          <g class="mk mk2"><ellipse cx="83.1" cy="274.8" rx="64.5" ry="49.8" transform="rotate(-177 83.1 274.8)"/></g>
+          <g class="mk mk3"><ellipse cx="223.8" cy="128.6" rx="61.2" ry="31.6" transform="rotate(86.5 223.8 128.6)"/></g>
+          <g class="mk mk4"><ellipse cx="194.2" cy="241.1" rx="34.9" ry="27.3" transform="rotate(103.2 194.2 241.1)"/></g>
+          <g class="mk mk5"><ellipse cx="172" cy="323.6" rx="30.6" ry="20.8" transform="rotate(136.1 172 323.6)"/></g>
+          <g class="mk mk6"><ellipse cx="255" cy="221" rx="29.1" ry="15.7" transform="rotate(103.6 255 221)"/></g>
+          <g class="mk mk7"><ellipse cx="230.7" cy="290.1" rx="23.6" ry="12.1" transform="rotate(119.9 230.7 290.1)"/></g>
+        </svg>
+      </div>
       <div class="container contact">
         <div class="contact__intro" data-reveal>
           <p class="eyebrow">Presupuesto</p>
@@ -576,7 +498,7 @@
           </ol>
 
           <p class="contact__alt">Si prefieres, escríbenos por Instagram: <a data-instagram href="https://www.instagram.com/blake.networks/" target="_blank" rel="noopener">@blake.networks<span class="sr-only"> (se abre en una pestaña nueva)</span></a></p>
-          <p class="contact__alt" id="contact-email">Email: <span class="pending">[PENDIENTE]</span></p>
+          <p class="contact__alt" id="contact-email" hidden>Email: <a href="#"></a></p>
         </div>
 
         <div class="form-card" data-reveal>
@@ -649,27 +571,26 @@
         </div>
       </div>
     </section>
-    <!-- HITO 4: hasta aquí -->
   </main>
 
   <footer class="footer on-dark">
     <div class="container footer__grid">
       <div>
-        <p class="footer__brand">Blake Networks</p>
+        <p class="footer__brand"><svg class="logo__mark" viewBox="0 0 310 370" aria-hidden="true"><use href="#logo-mark"/></svg> Blake Networks</p>
         <p class="footer__line">Diseño web en Mallorca</p>
       </div>
       <div>
         <p class="footer__label">Contacto</p>
         <ul class="footer__list">
           <li><a data-instagram href="https://www.instagram.com/blake.networks/" target="_blank" rel="noopener">Instagram<span class="sr-only"> (se abre en una pestaña nueva)</span></a></li>
-          <li id="footer-email">Email: <span class="pending">[PENDIENTE]</span></li>
+          <li id="footer-email" hidden>Email: <a href="#"></a></li>
         </ul>
       </div>
       <div>
         <p class="footer__label">Legal</p>
         <ul class="footer__list">
-          <li><a href="aviso-legal.html">Aviso legal <span class="footer__prov">(provisional)</span></a></li>
-          <li><a href="privacidad.html">Política de privacidad <span class="footer__prov">(provisional)</span></a></li>
+          <li><a href="aviso-legal.html">Aviso legal</a></li>
+          <li><a href="privacidad.html">Política de privacidad</a></li>
         </ul>
       </div>
     </div>

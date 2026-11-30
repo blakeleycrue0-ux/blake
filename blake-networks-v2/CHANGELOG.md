@@ -1,5 +1,17 @@
 # CHANGELOG
 
+## Rediseño con la identidad del logo (`snapshots/06-identidad-logo/`)
+- Nueva paleta blanco, aqua y azul petróleo sacada del logo y del degradado del cliente; hero en degradado claro a oscuro.
+- Logo vectorizado (7 elipses) en cabecera, favicon, tarjetas y fondos; en el hero y el contacto cada elipse flota a su ritmo.
+- Fuente única Manrope; se retiran Instrument Serif e Instrument Sans.
+- Hero con las dos capturas reales de proyectos en ventanas que flotan y responden al puntero; titular que entra palabra a palabra.
+- Tarjetas con elevación, botones con relleno animado, subrayado en el menú, ventanas y capturas que reaccionan al pasar el ratón.
+- Eliminados todos los placeholders: marcadores `[PENDIENTE]`, maqueta con webs de ejemplo, sección "Quién está detrás" y huecos de casos.
+- Paquete para negocio local: "Presupuesto a medida". Quitados forma de pago, IVA, importe del dominio y política de devolución.
+- Páginas legales sin marcadores ni datos inventados.
+- Medido: contraste real contra el degradado (201 textos en escritorio, 197 en móvil, 0 por debajo del mínimo), Lighthouse 100/100/100/100, 28 pruebas funcionales, sin errores con la política de seguridad real.
+- Corregido durante la revisión: el precio "desde 400 €" se recortaba en móvil y el último dato del hero quedaba justo en el límite de contraste.
+
 ## Publicación (tras fusionar la PR 1)
 - `netlify.toml` movido a la raíz del repositorio con `publish = "blake-networks-v2"`, para que Netlify publique la v2 en vez de la web anterior sin tocar los ajustes del panel.
 - Redirecciones que devuelven 404 para `/snapshots/*` y `/*.md` (documentación interna).

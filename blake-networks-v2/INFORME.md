@@ -2,106 +2,90 @@
 
 ## Resumen
 
-1. La web antigua (una tarjeta con "desde 400 €") se sustituye por una página completa que explica qué ofreces, a quién y por cuánto, y lleva a pedir presupuesto desde cada sección.
-2. El hero tiene un titular con promesa concreta y una maqueta interactiva, "Así quedaría tu web" (restaurante, cafetería, servicios), claramente rotulada como ejemplo.
-3. Hay paquetes con jerarquía propia, un proceso de cinco pasos con plazos y tareas del cliente, dos trabajos reales, tabla de precios, ocho preguntas frecuentes y un formulario accesible con todos sus estados.
-4. Se eliminó todo el movimiento que ocurría solo (scroll suave, paralaje, marquesina, carrusel, capturas que se desplazaban). Lo que se mueve tiene función y se desactiva con movimiento reducido.
-5. Medido en local: Lighthouse 100/100/100/100 en móvil y escritorio, 24 pruebas funcionales correctas, HTML válido. Hay datos reales que faltan (ver más abajo) y se muestran como `[PENDIENTE]`.
+1. La web usa ahora la identidad de tu logo: blanco, aqua y azul petróleo, con el degradado de tu imagen en el hero, el contacto y las tarjetas oscuras. El logo está vectorizado (siete elipses) y flota en el fondo.
+2. Más movimiento, sin mover la página sola: el titular entra palabra a palabra, el logo y las ventanas flotan despacio y siguen al puntero, y todo responde al scroll y al ratón. Se apaga con "movimiento reducido".
+3. Sin placeholders: ni marcadores `[PENDIENTE]` ni webs de ejemplo. El hero muestra tus dos proyectos reales (Universal Grass y Femenino Santa Ponça). Tampoco hay pagos ni Stripe.
+4. Medido en local: contraste real sobre el degradado sin ningún texto por debajo del mínimo, Lighthouse 100/100/100/100, 28 pruebas funcionales correctas y sin errores con la política de seguridad real.
+5. Faltan datos reales que no he querido inventar (precio del paquete para negocio local, email, datos fiscales de los textos legales, un caso de restaurante). Están al final.
 
 ## Ruta y cómo previsualizar
 
 - **Proyecto:** `/home/user/blake/blake-networks-v2/`
-- **Último snapshot estable:** `/home/user/blake/blake-networks-v2/snapshots/05-final/`
+- **Último snapshot estable:** `/home/user/blake/blake-networks-v2/snapshots/06-identidad-logo/` (la versión anterior, crema y arcilla, está en `snapshots/05-final/`)
 
 ```bash
 cd blake-networks-v2
 python3 -m http.server 8123
 ```
 
-Abre http://127.0.0.1:8123/. Hay que usar un servidor; abrir el archivo directamente bloquea las fuentes.
+Abre http://127.0.0.1:8123/. Hay que usar un servidor; abrir el archivo directamente bloquea la fuente.
 
-El código está en la rama `claude/beautiful-bardeen-5rwwn5` de `blakeleycrue0-ux/blake`. **No se ha desplegado nada.** Si Netlify está conectado a ese repositorio con despliegues de rama o de previsualización activos, el push podría generar una vista previa; la web de producción no cambia salvo que fusiones esa rama en la principal.
+**Publicación (Netlify):** el `netlify.toml` de la raíz del repositorio publica la carpeta `blake-networks-v2`. El despliegue de producción de `websfgh.netlify.app` sale de la rama `claude/beautiful-bardeen-5rwwn5`, así que cada push a esa rama actualiza la web. La rama `main` no tiene los últimos cambios. El proyecto de Netlify exige login de equipo para ver cualquier despliegue: quien no tenga sesión verá una pantalla de acceso hasta que se desactive en Netlify (Project configuration > Access control).
 
-## Referencias usadas y patrón que tomó cada una
+## Qué cambió respecto a la versión anterior
 
-Detalle completo, con lo que pierde cada sitio y lo que no copio, en `REFERENCIAS.md`. Resumen:
-
-| Referencia | Patrón que tomé (sin copiar) |
+| Antes | Ahora |
 | --- | --- |
-| Ostend Digital (Palma) | Mostrar trabajo en la primera pantalla; titular que promete un resultado; CTA que baja la fricción. |
-| Teix Web Studio (Palma) | Titular grande con una palabra destacada; el proceso en una sección propia. |
-| Awning & Pixel | Maqueta de ejemplo en el hero; precio visible; pasos con plazo; contraste serif grande y sans pequeña. |
-| Lavender Creative & Co | Precio, plazo y propiedad como datos comparables; comprobar el estado sin imágenes. |
-| Universal Grass (cliente) | Formulario mínimo visible; una sola acción por pantalla. |
-| Femenino Santa Ponça (cliente) | Una palabra de contraste dentro del titular. |
-| Marc Fosh | Precios escritos sin esconderlos; acción de reserva siempre visible. |
-| noma | Una sola acción dominante por pantalla. |
-| Pentagram | Selector que cambia el contenido con función (lo adapté a la maqueta, sin carrusel automático). |
-| Locomotive, Framer | Escala extrema entre titular y texto; interlineado apretado. |
-| StudioMeyer, ManyPixels, Redefineweb, OneNine, Webgel, Jayco | Lista de lo que evitar: jerga técnica, emojis y cifras sin respaldo, degradados por defecto, titulares intercambiables. |
+| Crema, tinta y arcilla | Blanco, aqua y azul petróleo del logo; degradado claro a oscuro del hero |
+| Dos tipografías (Instrument Serif e Instrument Sans) | Una, Manrope, más moderna y ligera |
+| Maqueta con webs de ejemplo y pestañas | Las dos capturas reales de tus proyectos en ventanas que flotan |
+| Marcadores `[PENDIENTE]` visibles | Ninguno en la interfaz |
+| Huecos de casos y de "Quién está detrás" | Banda "¿Quieres ser el próximo?"; la sección del equipo se quita hasta que haya datos |
+| Forma de pago, IVA, dominio e importes en blanco | No se afirman: quitados |
+| Precio del paquete para negocio local en blanco | "Presupuesto a medida" |
+| Movimiento escaso | Titular en cascada, logo y ventanas que flotan y siguen al puntero, botones con relleno animado, tarjetas que se elevan, aparición escalonada al hacer scroll |
 
-**Límites de esta investigación:** visité 19 sitios con navegador, no los 30 o más que pedía el encargo. El entorno solo permite navegar a una lista corta de dominios y hubo que ampliarla en dos rondas. Awwwards, Siteinspire, Godly, Lapa Ninja, Land-book y DesignRush bloquearon el acceso automático: de ellos solo vi los listados de búsqueda, no las galerías. Tampoco pude abrir RCD Mallorca, Blue Bottle, Ottolenghi, Basic Agency ni la web actual `websfgh.netlify.app` (protegida, error 401). Para ampliar la lista habría que abrir más dominios en el entorno o que alguien me pase capturas.
+## Referencias y diseño
 
-## Decisiones de diseño principales (completas en `DECISIONES.md` y `DIRECCION.md`)
-
-| Decisión | Motivo |
-| --- | --- |
-| Concepto cálido: crema, tinta azul marino y un punto de arcilla. | La competencia local es fría (negro, azul oscuro) o genérica; el encargo pedía "cálido, no corporativo frío". |
-| Instrument Serif para titulares y Instrument Sans para texto, autohospedadas. | Identidad sin fotografía; velocidad y ninguna petición a Google al cargar (más seguro en privacidad). |
-| Hero con maqueta interactiva rotulada como ejemplo. | Mostrar calidad antes de explicarla, sin inventar clientes. |
-| Tres paquetes con jerarquía distinta (principal oscuro, secundario claro, mantenimiento en franja). | El encargo prohibía tarjetas idénticas repetidas. |
-| Cero movimiento automático. | Se eliminó lo que "desplazaba solo"; lo que queda responde a una acción del visitante. |
-| Formulario en modo de prueba con endpoint configurable. | No enviar nada a ningún servicio real; nunca mostrar un éxito falso. |
-| Textos legales provisionales con `noindex`. | No publicar un texto legal sin revisar. |
-| CSP estricta y cabeceras de seguridad en `netlify.toml`. | Seguridad sin coste; obliga a mantener el JS y el CSS sin código en línea. |
+La investigación (19 sitios visitados con navegador, patrones, qué evitar) sigue en `REFERENCIAS.md` y no cambia. En el rediseño, las entradas de diseño las puso el cliente: su logo, su degradado azul y sus dos proyectos reales. Detalle de colores, contraste, tipografía y movimiento en `DIRECCION.md`; decisiones en `DECISIONES.md` (la 30 a la 40 son de esta revisión).
 
 ## Pruebas realizadas
 
-- **Lighthouse 13.6 (local):** móvil y escritorio 100 en rendimiento, accesibilidad, buenas prácticas y SEO; LCP 1,2 s móvil y 0,3 s escritorio (simulado), CLS 0,001. Las páginas legales dan 63 en SEO por el `noindex` intencionado.
-- **24 pruebas funcionales (Playwright):** formulario vacío, validación en tiempo real, modo de prueba, éxito, error 500, señuelo antispam, pestañas con teclado, menú móvil con foco atrapado y Escape, enlaces ancla, un solo H1 y encabezados sin saltos, ausencia de `scroll-behavior: smooth`.
-- **Pulido:** sin desbordamiento horizontal a 360, 390, 768, 1024 y 1440 px; objetivos táctiles de 44 px; sin JavaScript todo el contenido es visible; con movimiento reducido no hay nada oculto; imágenes con `alt`, ancho y alto.
-- **HTML válido** (html-validate) y sin emojis, sin texto de relleno, enlaces externos con `rel="noopener"`.
-- **Peso:** HTML 37 KB, CSS 35 KB, JS 9 KB (sin comprimir; 8, 3 y 8 KB con gzip), fuentes 95 KB, imágenes 175 KB.
+- **Contraste real:** como el texto va sobre degradados, medí el fondo píxel a píxel detrás de cada texto (con el texto oculto). 201 textos en escritorio y 197 en móvil, ninguno por debajo de 4,5:1 (3:1 en texto grande). Peor caso: 5,51:1 en escritorio y 4,92:1 en móvil.
+- **Lighthouse 13.6 (local):** móvil y escritorio, 100 en rendimiento, accesibilidad, buenas prácticas y SEO. CLS 0, LCP 1,1 s móvil y 0,3 s escritorio (simulados).
+- **28 pruebas funcionales (Playwright):** formulario vacío, validación en tiempo real, modo de prueba, éxito, error 500, señuelo antispam, ausencia de marcadores en el texto, titular en palabras, movimiento del puntero, logo con 7 elipses, enlaces ancla, un solo H1, menú móvil con foco atrapado y Escape, y ausencia de scroll suave.
+- **Política de seguridad real:** serví la web con las mismas cabeceras de `netlify.toml` y comprobé que fuente, animaciones, logo y JS funcionan sin errores de CSP.
+- **Pulido:** sin desbordamiento horizontal a 360, 390, 768, 1024 y 1440 px; objetivos táctiles de 44 px; sin JavaScript todo el contenido es visible; con movimiento reducido no queda nada oculto; imágenes con `alt`, ancho y alto; HTML válido.
+- **Errores que encontré y corregí en esta revisión:** el precio "desde 400 €" se recortaba en móvil, el último dato del hero rozaba el límite de contraste, y el titular ocupaba cinco líneas.
+- **Peso (sin comprimir / gzip):** HTML 33 KB / 7,5 KB, CSS 34 KB / 8,2 KB, JS 10 KB / 3,7 KB, fuente 29 KB, imágenes 176 KB.
 
 ## Contenido pendiente que necesita datos reales
 
-| Dato | Dónde aparece |
+| Dato | Efecto hoy |
 | --- | --- |
-| Precio "desde" de la web para negocio local | Servicios y tabla de precios |
-| Importe anual del dominio | Precios |
-| Forma de pago (por ejemplo, adelanto y resto al publicar) | Precios |
-| Si los precios llevan IVA | Precios |
-| Política de devolución si no gusta el diseño | Preguntas |
-| Foto, nombre y presentación de quien está detrás | Quién está detrás |
-| Un caso real de restaurante o cafetería, y un segundo caso (dos huecos) | Trabajo |
-| Email de contacto (se pone en `CONFIG` de `js/main.js`) | Contacto y pie |
-| Teléfono o WhatsApp, si se quiere ofrecer | Hoy no existe en la web |
-| Textos legales completos y revisados (titular, NIF, domicilio, plazos de conservación, destinatarios) | `aviso-legal.html`, `privacidad.html` |
-| Destino del formulario (Netlify Forms o Supabase) | `CONFIG` en `js/main.js`; guía en `README.md` |
-| Permiso de Femenino Santa Ponça y Universal Grass para mostrar sus capturas | Trabajo |
+| Precio "desde" del paquete para negocio local | Dice "Presupuesto a medida". Es correcto, pero un precio atrae más. |
+| Email de contacto | No se muestra. Se activa poniéndolo en `CONFIG` de `js/main.js`. |
+| Datos fiscales del titular (nombre o razón social, NIF, domicilio) | **Faltan en el aviso legal y la política de privacidad.** Son obligatorios para ofrecer servicios en España. No los inventé. |
+| Revisión de los textos legales por una persona experta | Son genéricos y llevan `noindex`. |
+| Un caso de restaurante o cafetería | Hoy los trabajos son un club de fútbol y césped artificial. |
+| Foto, nombre y presentación del equipo | La sección "Quién está detrás" se quitó. Se recupera cuando haya datos. |
+| Teléfono o WhatsApp, si se quiere ofrecer | No existe en la web; solo formulario e Instagram. |
+| Destino del formulario (Netlify Forms o Supabase) | Sigue en modo de prueba: **no recibirás solicitudes** hasta conectarlo. Guía en `README.md`. |
+| Permiso de Femenino Santa Ponça y Universal Grass para mostrar sus capturas | Las capturas están en el hero y en Trabajo. La de Universal Grass incluye el teléfono de WhatsApp que ya publican. |
 
-**Supuestos míos que debes confirmar** (marcados en `DECISIONES.md` y `CONTENIDO.md`): los plazos orientativos, que el dominio es del cliente, una ronda de cambios incluida, hosting incluido solo con mantenimiento, y que "el efecto de desplazamiento automático" que no te convencía era el scroll suave y los movimientos de captura que quité.
+**Supuestos míos que debes confirmar** (en `DECISIONES.md`): plazos orientativos, que el dominio es del cliente, una ronda de cambios incluida, hosting incluido solo con mantenimiento.
 
 ## Problemas abiertos, con prioridad
 
 | Prioridad | Problema |
 | --- | --- |
-| Alta | No hay un caso de restaurante entre los trabajos, y es el público principal. La maqueta compensa pero no lo sustituye. |
-| Alta | El precio pendiente del paquete B se ve como obra a medias a quien llega desde Google. |
-| Alta | No hay teléfono ni WhatsApp: hoy solo formulario e Instagram. |
-| Media | Sin probar en Safari de iOS ni en Firefox (el entorno solo trae Chromium). Evité funciones recientes sin respaldo y añadí valores de reserva, pero no está comprobado. |
-| Media | Sin prueba con lector de pantalla ni con personas reales. La revisión con mirada nueva la hice yo con capturas y pruebas automáticas. |
-| Media | Investigación de referencias incompleta (19 de 30+) por límite de red. |
-| Media | El formulario no está conectado: hasta elegir destino no recibirás solicitudes. |
-| Baja | Las capturas de los dos proyectos son de 960 px y se ven blandas en pantallas muy nítidas. |
-| Baja | Falta imagen propia para compartir en redes (`og:image`). |
-| Baja | No pude comprobar desde aquí el enlace de Instagram (el entorno lo bloquea); los de ffsp.info y universalgrass.eu respondieron correctamente. |
-| Baja | Lighthouse se midió contra un servidor local: los tiempos reales dependerán de Netlify y de la conexión. |
+| Alta | **El formulario no está conectado:** hasta elegir destino, las solicitudes no llegan a ningún sitio. |
+| Alta | **Faltan los datos fiscales en los textos legales** antes de captar clientes. |
+| Alta | Netlify exige login de equipo: nadie sin sesión ve la web. Hay que desactivarlo para publicarla. |
+| Media | No he visto las animaciones en movimiento, solo en capturas. Comprobé por código que están aplicadas (nombres de animación, variables y eventos) y que no rompen nada, pero te pido que las mires en el navegador y me digas si el ritmo y la intensidad te convencen. |
+| Media | Sin probar en Safari de iOS ni en Firefox (el entorno solo trae Chromium). |
+| Media | Sin prueba con lector de pantalla ni con personas reales. |
+| Media | No hay un caso de restaurante entre los trabajos, y es el público principal. |
+| Media | Producción se despliega desde mi rama de trabajo, no desde `main`; `main` no tiene este cambio ni el anterior. |
+| Baja | Las capturas de proyectos son de 960 px: se ven blandas en pantallas muy nítidas. |
+| Baja | Falta una imagen propia para compartir en redes (`og:image`). |
+| Baja | Lighthouse se midió contra un servidor local; los tiempos reales dependerán de Netlify. |
+| Baja | No pude abrir `websfgh.netlify.app` ni el enlace de Instagram desde aquí. |
 
-## Cambios hechos en el entorno de trabajo (por si quieres revisarlos)
+## Cambios hechos en el entorno de trabajo
 
-Para poder visitar webs de referencia creé un entorno personal llamado `blake`, asociado a este repositorio, y ajusté su lista de dominios permitidos dos veces (con aprobación en cada una). Ahora permite 18 dominios de referencia. Puedes revisarlo o borrarlo en la configuración de entornos de Claude Code. No se guardó ninguna credencial.
+Para visitar webs de referencia creé un entorno personal llamado `blake` asociado a este repositorio y ajusté su lista de dominios permitidos dos veces. Puedes revisarlo o borrarlo en la configuración de entornos de Claude Code. No se guardó ninguna credencial.
 
 ## Otros documentos
 
-`REFERENCIAS.md` (investigación), `DIRECCION.md` (arte y contraste), `CONTENIDO.md` (texto completo), `DECISIONES.md`, `CHANGELOG.md`, `REVISION.md` (revisión con mirada nueva), `README.md` (editar, formulario, cabeceras).
+`REFERENCIAS.md`, `DIRECCION.md`, `CONTENIDO.md`, `DECISIONES.md`, `CHANGELOG.md`, `REVISION.md` (de la versión anterior), `README.md`.

@@ -18,9 +18,9 @@ index.html          Página principal
 aviso-legal.html    Texto provisional (noindex hasta que esté revisado)
 privacidad.html     Texto provisional (noindex hasta que esté revisado)
 css/styles.css      Tokens, base y todas las secciones
-js/main.js          Menú, maqueta con pestañas, aparición al scroll, formulario
-assets/fonts/       Instrument Serif e Instrument Sans (OFL), autohospedadas
-assets/img/         Favicon y dos capturas de proyectos reales (WebP)
+js/main.js          Menú, titular en cascada, movimiento con el puntero, aparición al scroll, formulario
+assets/fonts/       Manrope (OFL), autohospedada
+assets/img/         Favicon con el logo y dos capturas de proyectos reales (WebP)
 (netlify.toml)      Está en la raíz del repositorio: publica esta carpeta, define cabeceras y oculta /snapshots y los .md
 404.html            Página de error
 robots.txt, sitemap.xml
@@ -30,9 +30,10 @@ snapshots/          Copias de cada hito
 ## Qué editar y dónde
 
 - **Textos:** directamente en `index.html`. El contenido de referencia está en `CONTENIDO.md`.
-- **Marcadores `[PENDIENTE]`:** búscalos con `grep -n "PENDIENTE" *.html`. Cada uno es un dato real que falta (precio del paquete B, dominio, forma de pago, IVA, foto y nombre, casos, textos legales, email).
-- **Colores, tipografía, espaciado:** variables al inicio de `css/styles.css` (`:root`). El sistema está explicado en `DIRECCION.md`.
-- **Instagram y email:** bloque `CONFIG` al inicio de `js/main.js`. Con `email` vacío se muestra el marcador `[PENDIENTE]`; con valor, aparece como enlace `mailto:` en el bloque de contacto y en el pie.
+- **Datos que faltan:** la web ya no muestra marcadores. El paquete para negocio local dice "Presupuesto a medida" hasta que haya un precio "desde" (se cambia en `index.html`, en la tarjeta y en la tabla). Los textos legales son genéricos: faltan los datos fiscales del titular (ver `INFORME.md`).
+- **Colores, tipografía, espaciado:** variables al inicio de `css/styles.css` (`:root`). El sistema, con la medida de contraste, está en `DIRECCION.md`.
+- **Logo:** las siete elipses están definidas una vez como símbolo SVG al inicio de `index.html` (`#logo-mark`) y se reutilizan. En el hero y en la sección de contacto hay copias animadas.
+- **Instagram y email:** bloque `CONFIG` al inicio de `js/main.js`. Con `email` vacío no se muestra ningún email; con valor, aparece como enlace `mailto:` en el bloque de contacto y en el pie.
 - **Dominio:** la URL canónica, Open Graph, `sitemap.xml`, `robots.txt` y el JSON-LD usan `https://websfgh.netlify.app/`. Si cambia el dominio, sustitúyelo en esos cuatro sitios.
 
 ## Conectar el formulario

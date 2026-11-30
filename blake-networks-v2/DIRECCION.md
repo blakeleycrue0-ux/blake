@@ -2,106 +2,104 @@
 
 ## Concepto en una frase
 
-**Una web que se enseña ya hecha: papel crema, tinta azul marino y un punto de arcilla, cálida como la carta de un bar de barrio y precisa como un plano.**
+**Una web luminosa que pasa de la claridad del agua poco profunda al azul profundo del mar: blanco, aqua y azul petróleo, los colores del logo de Blake Networks, con un movimiento lento y con función.**
 
-Por qué: la competencia en Mallorca es fría (negro, azul oscuro, jerga de IA) o genérica. Un dueño de restaurante o de una tienda se reconoce antes en un papel cálido con tinta que en un degradado tecnológico. La calidad se demuestra con maquetas y trabajo real, no con adjetivos.
+La identidad sale de los tres materiales que aportó el cliente:
+
+- **El logo:** siete elipses en aqua (`#D0F1ED` y `#D6E4E0`). Está vectorizado a partir de la imagen con un ajuste del 99 % de coincidencia, así que se ve nítido a cualquier tamaño y cada elipse se puede animar por separado.
+- **El degradado:** de casi blanco azulado arriba a la izquierda, pasando por turquesa (`#24889E`, `#04647B`), hasta azul casi negro (`#020711`) abajo a la derecha. Es el fondo del hero, del bloque de contacto y de las tarjetas oscuras.
+- **Las capturas reales** de dos proyectos (Femenino Santa Ponça y Universal Grass), que dan el contenido visual sin inventar nada.
 
 ## Paleta (roles)
 
 | Rol | Token | Valor |
 | --- | --- | --- |
-| Fondo | `--bg` | `#F6F1E7` |
-| Superficie (tarjetas, campos) | `--surface` | `#FBF8F1` |
-| Superficie hundida (bloques secundarios) | `--sunken` | `#EDE5D6` |
-| Línea decorativa | `--line` | `#D9CFBC` |
-| Borde de campos (interactivo) | `--field` | `#857D6C` |
-| Texto principal / fondo oscuro | `--ink` | `#14203A` |
-| Texto secundario | `--ink-2` | `#4B5568` |
-| Acento principal (botones, detalles) | `--accent` | `#B0432A` (arcilla) |
-| Acento principal, hover/pulsado | `--accent-strong` | `#983A24` |
-| Acento secundario (enlaces, foco) | `--blue` | `#1D4E9E` |
-| Acento sobre fondo oscuro | `--accent-on-dark` | `#F0A48C` |
-| Éxito | `--ok` | `#1E6B4F` |
-| Error | `--err` | `#B3261E` |
-| Aviso / marcador [PENDIENTE] | `--pending-bg` / `--pending-ink` | `#F4E3B8` / `#6B3F00` |
+| Fondo de página | `--bg` | `#F2F8F8` |
+| Superficie (tarjetas, campos) | `--surface` | `#FFFFFF` |
+| Fondo de bloques alternos | `--tint` | `#E3F4F1` |
+| Línea decorativa | `--line` | `#C7DADC` |
+| Borde de campos (interactivo) | `--field` | `#6B8590` |
+| Texto principal | `--ink` | `#04202B` |
+| Texto secundario | `--ink-2` | `#3C5560` |
+| Acción principal, enlaces | `--blue` | `#04647B` |
+| Acción: hover / pulsado | `--blue-strong` / `--blue-press` | `#035066` / `#02394A` |
+| Detalle | `--teal` | `#24889E` |
+| Logo y acento sobre fondo oscuro | `--aqua` | `#D0F1ED` |
+| Resplandor decorativo | `--glow` | `#5CC6DD` (nunca para texto) |
+| Fondos oscuros | `--navy` / `--night` | `#022431` / `#020711` |
+| Éxito / Error | `--ok` / `--err` | `#0F6B4D` / `#B3261E` |
 
-Regla: nunca más de dos acentos a la vez en una pantalla (arcilla + azul de enlace). El azul no se usa como relleno de botones.
+Reglas: el azul petróleo es el color de acción; el aqua solo se usa como color de acento sobre fondo oscuro y como logo. No hay más de dos matices de acento a la vez.
 
-### Contraste WCAG (calculado con la fórmula del estándar)
+### Contraste WCAG
+
+Los pares de tokens se calcularon con la fórmula del estándar. Además, como el texto del hero y de las secciones oscuras va sobre degradados, **medí el contraste real contra los píxeles que hay detrás de cada texto** (captura con el texto oculto y peor caso de cada caja): 201 textos en escritorio y 197 en móvil, **ninguno por debajo del mínimo** (peor caso: 5,51:1 en escritorio y 4,92:1 en móvil).
 
 | Par | Ratio | Mínimo | Resultado |
 | --- | --- | --- | --- |
-| Tinta sobre fondo | 14,38 | 4,5 | Cumple AAA |
-| Tinta sobre superficie | 15,26 | 4,5 | Cumple AAA |
-| Tinta sobre hundida | 12,93 | 4,5 | Cumple AAA |
-| Texto secundario sobre fondo | 6,67 | 4,5 | Cumple AA |
-| Texto secundario sobre superficie | 7,07 | 4,5 | Cumple AA |
-| Texto secundario sobre hundida | 6,00 | 4,5 | Cumple AA |
-| Arcilla sobre fondo (texto/enlace) | 5,07 | 4,5 | Cumple AA |
-| Arcilla sobre superficie | 5,38 | 4,5 | Cumple AA |
-| Arcilla sobre hundida | 4,56 | 4,5 | Cumple AA (justo) |
-| Blanco sobre arcilla (botón) | 5,70 | 4,5 | Cumple AA |
-| Blanco sobre arcilla fuerte (hover) | 7,08 | 4,5 | Cumple AA |
-| Azul sobre fondo | 7,08 | 4,5 | Cumple AA |
-| Crema sobre tinta | 14,38 | 4,5 | Cumple AAA |
-| Crema al 72 % sobre tinta | 10,18 | 4,5 | Cumple AAA |
-| Arcilla clara sobre tinta | 8,01 | 4,5 | Cumple AAA |
-| Éxito sobre fondo | 5,70 | 4,5 | Cumple AA |
-| Error sobre fondo | 5,81 | 4,5 | Cumple AA |
-| Error sobre superficie | 6,16 | 4,5 | Cumple AA |
-| Marcador pendiente (texto sobre fondo ámbar) | 7,07 | 4,5 | Cumple AA |
-| Placeholder de campo sobre superficie (`#6B6657`) | 5,40 | 4,5 | Cumple AA |
-| Borde de campo sobre superficie | 3,85 | 3 (no textual) | Cumple |
-| Foco azul sobre fondo / superficie | 7,08 / 7,51 | 3 | Cumple |
-| Foco arcilla clara sobre tinta | 8,01 | 3 | Cumple |
-
-La arcilla sobre la superficie hundida (4,56) es el par más justo: solo se usa en texto de 17 px o más y en negrita ligera, nunca en pie pequeño.
+| Tinta sobre fondo / sobre blanco | 15,69 / 16,85 | 4,5 | AAA |
+| Texto secundario sobre fondo / blanco / tinte | 7,35 / 7,89 / 6,94 | 4,5 | AA |
+| Azul sobre fondo / blanco | 6,28 / 6,74 | 4,5 | AA |
+| Blanco sobre azul (botón) | 6,74 | 4,5 | AA |
+| Blanco sobre azul fuerte (hover) | 8,96 | 4,5 | AA |
+| Tinta sobre degradado del hero (zonas claras e intermedias) | 7,23 a 12,72 | 4,5 | AA |
+| Blanco sobre azul marino | 16,16 | 4,5 | AAA |
+| Aqua sobre azul marino / casi negro | 13,46 / 16,80 | 4,5 | AAA |
+| Azul marino sobre aqua (botón sobre fondo oscuro) | 13,46 | 4,5 | AAA |
+| Éxito sobre fondo | 6,05 | 4,5 | AA |
+| Error sobre blanco | 6,54 | 4,5 | AA |
+| Borde de campo sobre blanco | 3,90 | 3 (no textual) | Cumple |
+| Placeholder de campo sobre blanco | 4,78 | 4,5 | AA |
+| Foco blanco sobre azul marino | 16,16 | 3 | AAA |
 
 ## Tipografía
 
-Dos familias, licencia OFL, **autohospedadas** (sin pedir nada a Google al cargar: más rápido y sin problema de privacidad):
+Una sola familia, **Manrope** (variable, pesos 200 a 800, licencia OFL), autohospedada (sin pedir nada a Google al cargar). Geométrica y moderna, con buen rendimiento en tamaños grandes.
 
-- **Instrument Serif** (400 normal y cursiva): titulares, precios y palabras destacadas. Es condensada, de aspecto editorial y cálido.
-- **Instrument Sans** (400, 500, 600): cuerpo, interfaz, botones, etiquetas.
+Escala con **razón fija 1,25 (tercera mayor)** sobre una base de 17 px (1,0625 rem): 13,6 · 17 · 21,25 · 26,6 · 33,2 · 41,5 · 51,9 · 64,8 · 81 px.
 
-Escala con **razón fija 1,25 (tercera mayor)** sobre una base de 17 px (1,0625 rem):
+Reglas:
 
-| Paso | px | rem | Uso |
-| --- | --- | --- | --- |
-| -1 | 13,6 | 0,85 | Etiquetas, notas |
-| 0 | 17 | 1,0625 | Cuerpo |
-| 1 | 21,25 | 1,33 | Texto destacado, entradillas |
-| 2 | 26,6 | 1,66 | H3 |
-| 3 | 33,2 | 2,075 | H3 grande, precios pequeños |
-| 4 | 41,5 | 2,6 | H2 en móvil |
-| 5 | 51,9 | 3,24 | H1 en móvil, H2 en escritorio |
-| 6 | 64,8 | 4,05 | H2 amplio |
-| 7 | 81 | 5,06 | H1 intermedio, precio grande |
-| 8 | 101,3 | 6,33 | H1 en escritorio ancho |
-
-Reglas: cuerpo 17 px con interlineado 1,6 y longitud de línea limitada a 65 caracteres (`max-width: 65ch`); titulares con interlineado 1,0 a 1,08 y tracking -0,01 a -0,02 em; `text-wrap: balance` en titulares y `pretty` en párrafos para evitar huérfanas. Mayúsculas pequeñas con tracking 0,08 em solo en etiquetas de sección.
+- Titulares en 700 con interlineado 1,02 a 1,15 y tracking -0,035 a -0,045 em. Precios y números en 800.
+- Un gesto tipográfico por titular: en el hero, la segunda frase va en peso 300 (ligero) sobre el 700 de la primera. Se distingue por peso y no por color, para no perder contraste sobre el degradado.
+- Cuerpo en 17 px con interlineado 1,6, líneas de 65 caracteres como máximo, `text-wrap: balance` en titulares y `pretty` en párrafos.
+- Mayúsculas pequeñas con tracking 0,1 em solo en etiquetas de sección.
 
 ## Espaciado, rejilla y contenedor
 
-- Sistema de 4 px con pasos de 8: `--s-1` 4, `--s-2` 8, `--s-3` 12, `--s-4` 16, `--s-5` 24, `--s-6` 32, `--s-7` 48, `--s-8` 64, `--s-9` 96, `--s-10` 128.
-- Ritmo vertical: secciones con 80 px arriba y abajo en móvil y 128 px en escritorio; dentro de una sección, títulos a 48 px del contenido (24 en móvil).
-- Contenedor 1200 px, gutters 20 px en móvil, 32 px en tablet, 48 px en escritorio. Rejilla de 12 columnas con hueco de 24 px.
+- Sistema de 4 px con pasos de 8 (`--s-1` a `--s-10`).
+- Secciones de 80 px arriba y abajo en móvil y 128 px en escritorio.
+- Contenedor de 1200 px, gutters de 20, 32 y 48 px. Rejilla de 12 columnas.
 
-## Radios, bordes, sombras, movimiento
+## Radios, bordes, sombras
 
-- Radios: tarjetas y marcos 16 px; campos 12 px; botones y etiquetas píldora 999 px; bloques de tabla y filas 0.
-- Bordes: 1 px `--line` para separar; campos con 1 px `--field` (3,85:1).
-- Sombras: solo dos. La del marco de la maqueta del hero y la de la cabecera al hacer scroll. Todo lo demás se separa con borde o con cambio de fondo.
-- Movimiento (todo con función, todo desactivable con `prefers-reduced-motion`):
-  - 120 ms: cambios de color y borde al pasar el ratón o enfocar.
-  - 240 ms: cambio de pestaña de la maqueta, apertura de preguntas, estados del formulario.
-  - 480 ms como máximo: entrada de bloques al hacer scroll (12 px y opacidad), solo si hay JavaScript, con un respaldo que lo muestra todo a los 1,5 s.
-  - Easing único: `cubic-bezier(0.2, 0.7, 0.2, 1)`.
-  - **Eliminado:** scroll suave automático, paralaje, marquesina, carruseles, capturas que se desplazan solas, contadores animados.
+- Tarjetas y ventanas 20 px; campos 12 px; botones y etiquetas píldora 999 px; filas de tabla 0.
+- Bordes de 1 px `--line`. Sombras: una suave en tarjetas al pasar el ratón y otra grande bajo las ventanas del hero y el formulario.
+- Degradados: solo los de la identidad (hero, tarjeta principal de servicios, banda "¿Quieres ser el próximo?", sección de contacto y menú móvil).
+
+## Movimiento
+
+El cliente pidió "más movimiento" y que la web se sintiera moderna, y antes había rechazado el desplazamiento automático. La regla es: **todo lo que se mueve responde a una acción del visitante o es ambiente muy lento; nada mueve la página ni el contenido por sí solo.** Todo se desactiva con `prefers-reduced-motion` y con JavaScript apagado la web se ve completa.
+
+| Efecto | Qué hace | Duración |
+| --- | --- | --- |
+| Titular del hero | Cada palabra sube con una máscara, en cascada | 560 ms por palabra |
+| Resto del hero | El texto y los botones aparecen en cascada | 520 ms |
+| Ventanas del hero | Entran y luego flotan lentamente | 600 ms + ciclo de 7 a 8 s |
+| Logo (7 elipses) | Cada elipse deriva en bucle suave, a ritmos distintos | 7 a 12 s |
+| Luz del degradado | Dos resplandores se desplazan muy despacio | 18 y 22 s |
+| Puntero (solo con ratón) | El logo y las ventanas se desplazan unos píxeles en direcciones opuestas | inmediato |
+| Aparición al hacer scroll | 14 px y opacidad, con cascada de 90 ms entre piezas | 480 ms |
+| Botones | Relleno que sube desde abajo y flecha que avanza | 480 ms |
+| Tarjetas y proyectos | Se elevan 4 px; la captura de un proyecto se acerca un 3,5 % | 480 ms a 1,2 s |
+| Enlaces del menú | Subrayado que crece | 240 ms |
+| Preguntas | El signo más gira al abrir | 240 ms |
+
+Easing único: `cubic-bezier(0.2, 0.7, 0.2, 1)`. **Eliminado:** scroll suave, paralaje con el scroll, marquesina, carruseles y capturas que se desplazaban solas.
 
 ## Imagen
 
-- Hero: maqueta construida en HTML y CSS de una web de ejemplo (restaurante, cafetería, servicios), con selector. Rotulada "Ejemplo maquetado por Blake Networks".
-- Trabajo: dos capturas reales de proyectos (Femenino Santa Ponça y Universal Grass), convertidas a WebP. Dos huecos con marcador [PENDIENTE] bien diseñado.
-- Quién está detrás: hueco con marcador [PENDIENTE].
-- No hay fotos de stock, personas sonrientes, iconos de IA, esferas ni degradados. No hay iconos repetidos en tarjetas: la jerarquía se hace con tipografía y numeración.
+- Logo vectorial propio (siete elipses), usado en cabecera, favicon, tarjetas y fondos.
+- Dos capturas reales de proyectos, en WebP.
+- Sin fotos de stock, sin personas sonrientes, sin iconos de IA.
+- **Sin marcadores `[PENDIENTE]` ni webs de ejemplo:** se quitaron de la interfaz.

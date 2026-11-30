@@ -1,5 +1,28 @@
 # DECISIONES
 
+## Rediseño con la identidad del logo (última revisión)
+
+El cliente vio la primera versión y pidió: usar los colores de su logo (blanco y azul), un aspecto más moderno y con más movimiento, **ningún placeholder** (ni marcadores ni webs de ejemplo) y nada de pagos con Stripe. Aportó tres imágenes: el logo (dos versiones) y un degradado azul. Estas decisiones **sustituyen** a las de dirección de arte y movimiento más abajo cuando se contradicen.
+
+30. **Paleta y degradado tomados de las imágenes del cliente.** Aqua del logo (`#D0F1ED`), azul petróleo (`#04647B`, `#24889E`) y azul casi negro (`#020711`) del degradado. Sustituyen al crema, la tinta y la arcilla anteriores.
+31. **Logo vectorizado** (siete elipses ajustadas con un 99 % de coincidencia), para usarlo nítido y animar cada pieza. No uso las imágenes originales: una llevaba el cuadriculado de transparencia pintado.
+32. **Una sola fuente, Manrope**, en lugar de Instrument Serif más Instrument Sans. Más moderna sobre degradados y más ligera (25 KB). Se retiraron las fuentes antiguas.
+33. **Más movimiento, pero sin mover la página sola.** El cliente pidió más movimiento y antes había rechazado el desplazamiento automático. Lo resuelvo así: ambiente muy lento (logo, luz, ventanas del hero) y respuestas a acciones del visitante (puntero, scroll, clic). Sigue sin haber scroll suave, paralaje con el scroll, marquesina ni carruseles. Detalle en `DIRECCION.md`.
+34. **Sin placeholders.** Eliminé:
+    - la maqueta "Así quedaría tu web" y sus webs de ejemplo (Casa Ejemplo, etc.): en su lugar, las dos capturas reales en el hero;
+    - todos los marcadores `[PENDIENTE]` de la interfaz;
+    - la sección "Quién está detrás", que era solo un hueco (se puede añadir cuando haya foto y nombre);
+    - los dos huecos de casos, sustituidos por una banda "¿Quieres ser el próximo?" con el botón de presupuesto;
+    - la forma de pago, el IVA, el importe del dominio y la política de devolución: no los afirmo ni los dejo como hueco.
+35. **Precio del paquete para negocio local: "Presupuesto a medida"** en vez de un precio inventado o un marcador. Es verdad hoy y no promete nada.
+36. **Sin pagos.** La web no procesa pagos ni usa Stripe: la forma de cobro se acuerda en el presupuesto. Solo quedan "Pago único" y "Mensual" como descripción del tipo de precio.
+37. **Email:** si `CONFIG.email` está vacío, no se muestra nada. No hay marcador.
+38. **Textos legales sin datos fiscales.** Quité las etiquetas "provisional" y los huecos, pero **no inventé** NIF, domicilio ni titular. Las páginas tienen texto genérico correcto y siguen con `noindex`. Antes de usar la web para captar clientes, hay que completarlas con una persona experta (ver `INFORME.md`).
+39. **Estilos por JavaScript con la política de seguridad estricta.** No hay estilos en línea en el HTML (el CSP los bloquea); el JS solo usa variables CSS por la API del navegador, que sí está permitida. Lo comprobé sirviendo la web con las cabeceras de `netlify.toml`: sin errores.
+40. **Publicación:** `netlify.toml` está en la raíz del repositorio con `publish = "blake-networks-v2"` y oculta `/snapshots` y los `.md`. Netlify despliega producción desde la rama de trabajo actual.
+
+---
+
 Decisiones que tomé sin preguntar, con su motivo. Las que dependen de un dato del dueño están marcadas **[Confirmar]**.
 
 ## Proyecto y herramientas
@@ -11,7 +34,7 @@ Decisiones que tomé sin preguntar, con su motivo. Las que dependen de un dato d
 ## Dirección de arte
 
 4. **Concepto cálido (crema, tinta azul, arcilla) en lugar del azul y blanco roto de la versión anterior.** El encargo pedía "cálido o contenido, no corporativo frío". Mantengo el azul marino como tinta del texto, así hay continuidad con la marca anterior.
-5. **Fuentes autohospedadas (Instrument Serif e Instrument Sans, licencia OFL), no desde Google Fonts.** Motivos: velocidad, ninguna petición a terceros (en España cargar fuentes desde Google sin consentimiento es un riesgo de privacidad conocido) y control de versión. Vienen del paquete oficial `@fontsource` de npm; incluyo las licencias en `assets/fonts/`. Solo el subconjunto latino (cubre tildes, ñ, ¿ y ¡).
+5. **Fuentes autohospedadas (ahora Manrope, licencia OFL), no desde Google Fonts.** Motivos: velocidad, ninguna petición a terceros (en España cargar fuentes desde Google sin consentimiento es un riesgo de privacidad conocido) y control de versión. Vienen del paquete oficial `@fontsource` de npm; incluyo las licencias en `assets/fonts/`. Solo el subconjunto latino (cubre tildes, ñ, ¿ y ¡).
 6. **Serif de titulares condensada y grande.** Da identidad sin fotografía, que es lo que no tengo.
 7. **Sin sombras salvo dos** (maqueta del hero, cabecera con scroll). Lo demás se separa con borde o cambio de fondo.
 

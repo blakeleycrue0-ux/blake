@@ -1,5 +1,7 @@
 # REVISIÓN CON MIRADA NUEVA
 
+> Esta revisión se hizo sobre la primera versión (crema y arcilla). Tras ella el cliente pidió el rediseño con los colores de su logo, sin placeholders: varios puntos ya no aplican (maqueta del hero, huecos `[PENDIENTE]`). La verificación del rediseño está en `CHANGELOG.md` e `INFORME.md`.
+
 Me puse en el papel de una persona que dirige un bar-restaurante en Palma, busca "diseño web Mallorca" y llega a esta página sin conocer a Blake Networks. Hice el recorrido completo en escritorio (1440 px) y en móvil (390 px), con capturas y con pruebas automáticas de teclado, formulario y navegación.
 
 **Qué es y qué no es esta revisión.** La hice yo, mirando capturas y ejecutando pruebas. No es una prueba con personas reales ni con lector de pantalla, ni con Safari o Firefox (el entorno solo trae Chromium). Sirve para encontrar fricciones obvias, no sustituye una prueba de usuario.

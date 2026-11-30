@@ -10,13 +10,35 @@ const CONFIG = {
   formEndpoint: "",
   formFormat: "json", // "json" (Supabase, funciones propias) o "urlencoded" (Netlify Forms)
   instagram: "https://www.instagram.com/blake.networks/",
-  email: "" // Vacío = se muestra el marcador [PENDIENTE]
+  email: "" // Vacío = no se muestra el email
 };
 
 (function () {
   "use strict";
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ----- Titular del hero: cada palabra con su índice para entrar en cascada ----- */
+  var title = $(".hero__title");
+  if (title && !reduceMotion) {
+    var idx = 0;
+    (function split(node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+        if (n.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(function (part) {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(" ")); return; }
+            var w = document.createElement("span"), s = document.createElement("span");
+            w.className = "w"; s.textContent = part; s.style.setProperty("--i", idx++);
+            w.appendChild(s); frag.appendChild(w);
+          });
+          node.replaceChild(frag, n);
+        } else if (n.nodeType === 1) { split(n); }
+      });
+    })(title);
+  }
 
   /* ----- Cabecera: sombra y desenfoque solo tras hacer scroll ----- */
   var header = $("#header");
@@ -49,32 +71,30 @@ const CONFIG = {
   var onMq = function () { if (!mq.matches) setMenu(false); };
   if (mq.addEventListener) mq.addEventListener("change", onMq); else mq.addListener(onMq);
 
-  /* ----- Maqueta del hero: pestañas accesibles (flechas, Inicio, Fin) ----- */
-  var tabs = $$(".demo__tab");
-  function selectTab(tab, focus) {
-    tabs.forEach(function (t) {
-      var on = t === tab;
-      t.setAttribute("aria-selected", String(on));
-      t.tabIndex = on ? 0 : -1;
-      $("#" + t.getAttribute("aria-controls")).hidden = !on;
+  /* ----- Movimiento con el puntero: el logo y las ventanas se desplazan un poco.
+     Solo en dispositivos con ratón y sin preferencia de movimiento reducido. ----- */
+  if (!reduceMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    ["#inicio", "#presupuesto"].forEach(function (sel) {
+      var el = $(sel); if (!el) return;
+      var raf = 0, nx = 0, ny = 0;
+      el.addEventListener("pointermove", function (e) {
+        var r = el.getBoundingClientRect();
+        nx = (e.clientX - r.left) / r.width - 0.5; ny = (e.clientY - r.top) / r.height - 0.5;
+        if (!raf) raf = requestAnimationFrame(function () {
+          raf = 0; el.style.setProperty("--mx", nx.toFixed(3)); el.style.setProperty("--my", ny.toFixed(3));
+        });
+      });
+      el.addEventListener("pointerleave", function () { el.style.setProperty("--mx", "0"); el.style.setProperty("--my", "0"); });
     });
-    if (focus) tab.focus();
   }
-  tabs.forEach(function (t, i) {
-    t.addEventListener("click", function () { selectTab(t, false); });
-    t.addEventListener("keydown", function (e) {
-      var n = null;
-      if (e.key === "ArrowRight") n = tabs[(i + 1) % tabs.length];
-      else if (e.key === "ArrowLeft") n = tabs[(i - 1 + tabs.length) % tabs.length];
-      else if (e.key === "Home") n = tabs[0];
-      else if (e.key === "End") n = tabs[tabs.length - 1];
-      if (n) { e.preventDefault(); selectTab(n, true); }
-    });
-  });
 
-  /* ----- Aparición al hacer scroll (12 px y opacidad, 480 ms) -----
-     Respaldo: si el observador no actúa en 1,5 s, se muestra todo. */
+  /* ----- Aparición al hacer scroll (14 px y opacidad, 480 ms), con cascada en las listas.
+     Respaldo: si el observador no actúa en 1,5 s, se muestra todo. ----- */
   var reveals = $$("[data-reveal]");
+  [".packages", ".steps", ".works", ".price-notes"].forEach(function (sel) {
+    var g = $(sel); if (!g) return;
+    $$("[data-reveal]", g).forEach(function (el, i) { el.style.setProperty("--delay", (i * 90) + "ms"); });
+  });
   function showAll() { reveals.forEach(function (el) { el.classList.add("is-in"); }); }
   if ("IntersectionObserver" in window && reveals.length) {
     var observerAlive = false;
@@ -131,23 +151,14 @@ const CONFIG = {
       submitBtn.setAttribute("aria-busy", String(on));
       form.classList.toggle("is-sending", on);
     }
-    function showDone() {
-      form.hidden = true; done.hidden = false; done.focus();
-    }
+    function showDone() { form.hidden = true; done.hidden = false; done.focus(); }
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       notice.hidden = true;
       if (form.elements.web.value) { showDone(); return; } // bot: se finge éxito y no se envía
       var bad = names.filter(function (n) { return !check(n); });
-      if (bad.length) {
-        say("error", "Revisa los campos marcados.");
-        form.elements[bad[0]].focus();
-        return;
-      }
-      if (!CONFIG.formEndpoint) {
-        say("info", "Modo de prueba: el formulario todavía no está conectado. No se ha enviado nada.");
-        return;
-      }
+      if (bad.length) { say("error", "Revisa los campos marcados."); form.elements[bad[0]].focus(); return; }
+      if (!CONFIG.formEndpoint) { say("info", "Modo de prueba: el formulario todavía no está conectado. No se ha enviado nada."); return; }
       var data = {
         nombre: form.elements.nombre.value.trim(), contacto: form.elements.contacto.value.trim(),
         tipo: form.elements.tipo.value, presupuesto: form.elements.presupuesto.value,
@@ -176,8 +187,8 @@ const CONFIG = {
   if (CONFIG.email) {
     ["#contact-email", "#footer-email"].forEach(function (sel) {
       var el = $(sel); if (!el) return;
-      var a = document.createElement("a"); a.href = "mailto:" + CONFIG.email; a.textContent = CONFIG.email;
-      el.textContent = "Email: "; el.appendChild(a);
+      var a = $("a", el); a.href = "mailto:" + CONFIG.email; a.textContent = CONFIG.email;
+      el.hidden = false;
     });
   }
   var year = $("#year"); if (year) year.textContent = new Date().getFullYear();

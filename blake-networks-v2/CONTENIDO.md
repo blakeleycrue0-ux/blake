@@ -1,5 +1,7 @@
 # CONTENIDO
 
+> **Cambios tras el rediseño con la identidad del logo.** Este documento conserva el texto original; en la web publicada ya no existen: la maqueta "Así quedaría tu web", la sección "Quién está detrás", los huecos de casos, la forma de pago, el IVA, el importe del dominio ni la política de devolución, ni ningún marcador `[PENDIENTE]`. El paquete B dice "Presupuesto a medida" y se añadió una banda "¿Quieres ser el próximo?" en Trabajo. Ver `DECISIONES.md` (30 a 40).
+
 Texto completo de la web, en español de España, tratamiento de **tú** en todo el sitio. Lo que va entre `[PENDIENTE]` necesita un dato real del dueño y se muestra marcado en la web.
 
 Compromisos que he redactado como supuestos razonables y que **hay que confirmar** antes de publicar (están marcados con ◆ en este documento, no en la web): plazos, que el dominio sea del cliente, una ronda de cambios incluida, hosting incluido solo con mantenimiento, que no haya permanencia.
