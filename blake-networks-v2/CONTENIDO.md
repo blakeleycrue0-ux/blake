@@ -59,8 +59,7 @@ Compromisos que he redactado como supuestos razonables y que **hay que confirmar
 - Etiqueta: Trabajo
 - Titular: **Proyectos reales**
 - Entradilla: Webs que hemos hecho para un club y para un negocio de Mallorca.
-- **Femenino Santa Ponça CF** — Web y contenido para el club de fútbol femenino. Enlace: Ver web (https://ffsp.info).
-- **Universal Grass** — Web de césped artificial en Mallorca. Enlace: Ver web (https://universalgrass.eu).
+- Retirado a petición de los clientes: la web ya no muestra proyectos concretos. La sección se sustituyó por "Clientes": **Más de 100 clientes ya tienen su web**, con el "+100" en grande (ver `DECISIONES.md`).
 - Dos huecos: **[PENDIENTE] Aquí irá un caso real.** Nombre del cliente, captura de la web y qué hicimos.
 - Antes de publicar: confirmar que los dos clientes aceptan que se muestre su captura.
 

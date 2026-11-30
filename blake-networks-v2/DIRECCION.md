@@ -8,7 +8,7 @@ La identidad sale de los tres materiales que aportó el cliente:
 
 - **El logo:** siete elipses en aqua (`#D0F1ED` y `#D6E4E0`). Está vectorizado a partir de la imagen con un ajuste del 99 % de coincidencia, así que se ve nítido a cualquier tamaño y cada elipse se puede animar por separado.
 - **El degradado:** de casi blanco azulado arriba a la izquierda, pasando por turquesa (`#24889E`, `#04647B`), hasta azul casi negro (`#020711`) abajo a la derecha. Es el fondo del hero, del bloque de contacto y de las tarjetas oscuras.
-- **Las capturas reales** de dos proyectos (Femenino Santa Ponça y Universal Grass), que dan el contenido visual sin inventar nada.
+- **La cifra de clientes** (más de 100), que da el protagonismo visual del hero y de la sección Clientes sin mostrar ningún cliente concreto.
 
 ## Paleta (roles)
 
@@ -35,7 +35,7 @@ Reglas: el azul petróleo es el color de acción; el aqua solo se usa como color
 
 ### Contraste WCAG
 
-Los pares de tokens se calcularon con la fórmula del estándar. Además, como el texto del hero y de las secciones oscuras va sobre degradados, **medí el contraste real contra los píxeles que hay detrás de cada texto** (captura con el texto oculto y peor caso de cada caja): 201 textos en escritorio y 197 en móvil, **ninguno por debajo del mínimo** (peor caso: 5,51:1 en escritorio y 4,92:1 en móvil).
+Los pares de tokens se calcularon con la fórmula del estándar. Además, como el texto del hero y de las secciones oscuras va sobre degradados, **medí el contraste real contra los píxeles que hay detrás de cada texto** (captura con el texto oculto y peor caso de cada caja): 208 textos en escritorio y 204 en móvil, **ninguno por debajo del mínimo** (4,5:1 en texto normal y 3:1 en texto grande; peor caso en texto grande: 3,71:1 en escritorio y 3,53:1 en móvil, que corresponde al "+100" del hero). Esa medida detectó que el "+100" en aqua quedaba en 2,5:1 sobre el tramo medio del degradado; se arregló oscureciendo el degradado detrás del número y poniéndolo en blanco.
 
 | Par | Ratio | Mínimo | Resultado |
 | --- | --- | --- | --- |

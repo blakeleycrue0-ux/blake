@@ -20,7 +20,7 @@ privacidad.html     Texto provisional (noindex hasta que esté revisado)
 css/styles.css      Tokens, base y todas las secciones
 js/main.js          Menú, titular en cascada, movimiento con el puntero, aparición al scroll, formulario
 assets/fonts/       Manrope (OFL), autohospedada
-assets/img/         Favicon con el logo y dos capturas de proyectos reales (WebP)
+assets/img/         Favicon con el logo
 (netlify.toml)      Está en la raíz del repositorio: publica esta carpeta, define cabeceras y oculta /snapshots y los .md
 404.html            Página de error
 robots.txt, sitemap.xml

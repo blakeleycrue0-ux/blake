@@ -1,5 +1,17 @@
 # DECISIONES
 
+## Sin proyectos de clientes y "más de 100 clientes"
+
+Los clientes de los dos proyectos que se mostraban no quieren que se comparta su trabajo. El cliente (titular del negocio) pidió quitarlos y destacar que ha trabajado con más de 100 clientes.
+
+50. **La web ya no muestra ningún proyecto ni cliente concreto.** Se quitaron las capturas del hero y la sección "Trabajo". También se borraron las imágenes de la web, de las instantáneas y de los documentos (nombres y enlaces).
+51. **"Más de 100 clientes" es un dato que aporta el titular,** que confirma que es cierto. Yo no puedo comprobarlo. Aparece en el hero (el "+100" grande), en la sección "Clientes", en la descripción para buscadores y en Open Graph. Si en algún momento hay que justificarlo ante un cliente o un organismo, conviene tener a mano el listado.
+52. **Sección "Trabajo" sustituida por "Clientes":** un bloque oscuro con "Más de 100 clientes ya tienen su web" y el "+100" en grande, y el botón de presupuesto. La navegación pasa de "Trabajo" a "Clientes" y el segundo botón del hero, de "Ver trabajos" a "Ver precios".
+53. **El texto no dice dónde están los clientes ni de qué sector.** El titular solo dijo que son más de 100; "Negocios de todo tipo" es lo más específico que puedo afirmar.
+54. **Lo que no he tocado:** la web antigua de la raíz del repositorio y el historial de Git siguen conteniendo los nombres y las capturas. El repositorio es público. Para que dejen de ser visibles hay que hacerlo privado (y, si se quiere borrar del historial, reescribirlo, algo que no hago sin permiso). Ver `INFORME.md`.
+
+---
+
 ## Oferta Cyber Monday
 
 El cliente pidió una oferta visible y prioritaria. Decisiones:
@@ -65,7 +77,7 @@ Decisiones que tomé sin preguntar, con su motivo. Las que dependen de un dato d
 11. **Plazos orientativos** (2-3 semanas, 2-4 semanas, pasos del proceso). Son una estimación razonable para webs sencillas, no datos del dueño. Aparecen siempre como "orientativos". **[Confirmar]**
 12. **Compromisos redactados como supuestos:** el dominio es del cliente, una ronda de cambios incluida, hosting incluido solo con el mantenimiento, ningún compromiso de permanencia (de hecho no lo nombro). **[Confirmar]**
 13. **Kit Digital (ayuda pública) no se menciona.** Vi que un competidor lo usa como gancho, pero no sé si Blake lo ofrece ni si la ayuda sigue vigente. Si se ofrece, merece una sección propia.
-14. **Dos trabajos reales (Femenino Santa Ponça CF y Universal Grass)** con capturas hechas por mí desde las webs públicas. Son los dos únicos proyectos que me dio el cliente en el encargo anterior. **[Confirmar]** que ambos aceptan que se muestre su captura. La captura de Universal Grass incluye el teléfono de WhatsApp que ya publican.
+14. **(Sustituida por la decisión 50.)** Antes se mostraban dos proyectos de clientes con capturas.
 15. **Dos huecos `[PENDIENTE]` más** para casos futuros, diseñados con borde discontinuo y etiqueta ámbar para que se vean como pendientes y no como un error.
 16. **Sin reseñas, testimonios, cifras ni logos de clientes.** En ninguna parte.
 17. **Tratamiento de tú** en todo el sitio, incluido el formulario y los mensajes de error.

@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## Sin proyectos de clientes, con "más de 100 clientes" (`snapshots/08-sin-proyectos/`)
+- Quitados de la web los dos proyectos de clientes: capturas del hero, sección "Trabajo", nombres y enlaces. También de las instantáneas y de los documentos.
+- Hero: en lugar de las ventanas con capturas, un "+100" muy grande con "clientes ya tienen su web hecha por Blake Networks".
+- Nueva sección "Clientes": "Más de 100 clientes ya tienen su web", con el "+100" y el botón de presupuesto. La navegación pasa de "Trabajo" a "Clientes".
+- Segundo botón del hero: "Ver precios".
+- Descripción para buscadores y Open Graph: "Más de 100 clientes".
+- Aviso legal: quitada la frase sobre capturas de clientes.
+- Imágenes de proyectos eliminadas: la web ya solo tiene el favicon como imagen (0,8 KB en total, antes 176 KB).
+- Contraste: el "+100" del hero quedaba en 2,5:1 sobre el degradado; se oscureció el degradado detrás del número y se puso en blanco (ahora 3,5:1 o más, para texto grande). Medido: 208 textos en escritorio y 204 en móvil, ninguno bajo el mínimo.
+
 ## Oferta Cyber Monday (`snapshots/07-cyber-monday/`)
 - Barra superior fija de 48 px en azul `#2563EB`, texto blanco en negrita, sin botón de cierre; la cabecera queda debajo.
 - Etiqueta "Cyber Monday · 50 % de descuento" encima del titular del hero.

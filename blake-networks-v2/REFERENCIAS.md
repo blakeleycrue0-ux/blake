@@ -84,18 +84,6 @@ Investigación de la Fase 1. Todo lo que aparece aquí como "visitado" lo abrí 
 
 ## B. Referencia de diseño de alto nivel (restaurantes, club, estudios)
 
-### B1. Universal Grass — https://universalgrass.eu (cliente de Blake, Mallorca)
-- **Qué atrae:** foto real a pantalla completa con titular serif enorme encima ("Hay un lugar para el verde.") y, en la misma primera pantalla, un formulario corto de dos campos. Cero fricción: el cliente empieza a pedir presupuesto sin salir del hero. Botón de WhatsApp al final del formulario.
-- **Qué pierde:** el texto blanco sobre foto depende de un oscurecido; en la captura de página completa el hero se ve como una masa verde oscura sin foto hasta que carga.
-- **Patrón que tomo:** un formulario mínimo visible desde la primera pantalla.
-- **No copiaré:** su fotografía, su serif ni su paleta.
-
-### B2. Femenino Santa Ponça CF — https://ffsp.info (cliente de Blake, Mallorca)
-- **Qué atrae:** tipografía ultrapesada de 128 px, una palabra solo en contorno y otra en color. Muy reconocible. Estructura a pantallas alternas claro/oscuro.
-- **Qué pierde:** al abrir aparece una ventana modal "solo para socias y socios" encima del hero; en móvil ocupa casi toda la pantalla. Es lo que no quiero en Blake.
-- **Patrón que tomo:** una palabra en contorno dentro de un titular para dar ritmo.
-- **No copiaré:** el modal de entrada, la tipografía ultrapesada.
-
 ### B3. Marc Fosh (restaurante con estrella Michelin, Palma) — https://www.marcfosh.com
 - **Qué atrae:** fotografía y vídeo de ambiente; la barra superior deja visibles "Menus", "Find us" y un botón "Reservations" con borde, siempre en el mismo sitio. Los menús tienen precio escrito (69,00 €, 24,00 €): transparencia total.
 - **Qué pierde:** el vídeo del hero queda casi negro; el único texto de la primera pantalla es una línea de 20 px.
@@ -140,17 +128,17 @@ Investigación de la Fase 1. Todo lo que aparece aquí como "visitado" lo abrí 
 1. **Una muestra real de trabajo antes de la explicación.** Ostend y Jayco la ponen en el hero; Pentagram es casi solo eso. Quien llega desde Google decide en tres segundos si "esto es de mi nivel". En Blake lo resuelvo con la maqueta "así quedaría tu web" y dos trabajos reales.
 2. **Un titular que promete un resultado y habla del cliente, no del estudio.** "Webs que consiguen clientes" (Ostend) contra "Digital Marketing Agency that Drives Predictable Growth" (Redefineweb): el primero lo entiende un dueño de bar.
 3. **Precio, plazo y propiedad como datos visibles.** Lavender los pone en tres cifras grandes; Awning & Pixel muestra el precio mensual; Marc Fosh escribe el precio en la carta. En Mallorca casi nadie lo hace, así que es una ventaja.
-4. **Tipografía a gran escala con un solo gesto de contraste.** Teix (una palabra en color), ffsp (una palabra en contorno), Awning & Pixel (cursiva). Es barato, no necesita fotografía y da identidad.
-5. **Un solo camino hacia la acción.** noma ("Book a table"), Universal Grass (formulario de dos campos en el hero), Marc Fosh (botón fijo "Reservations"). Cada pantalla tiene una acción clara.
+4. **Tipografía a gran escala con un solo gesto de contraste.** Teix (una palabra en color), Awning & Pixel (cursiva). Es barato, no necesita fotografía y da identidad.
+5. **Un solo camino hacia la acción.** noma ("Book a table"), Marc Fosh (botón fijo "Reservations"). Cada pantalla tiene una acción clara.
 6. **Interacción con función.** El selector de Pentagram cambia lo que ves; sirve para entender. Yo lo uso para probar una maqueta de restaurante, cafetería o servicio.
 
 ## Lo que evito
 
 - Plantillas genéricas con un titular intercambiable ("Drives Predictable Growth", "webs de nueva generación").
 - Degradados por defecto (OneNine, Webgel, Teix).
-- Iconos iguales en todas las tarjetas (Redefineweb, Universal Grass en su fila de ventajas).
+- Iconos iguales en todas las tarjetas (Redefineweb).
 - Carruseles en el hero (Pentagram).
-- Pop-ups de entrada y banners que tapan el hero (Teix, ffsp, noma).
+- Pop-ups de entrada y banners que tapan el hero (Teix, noma).
 - Texto de relleno y cifras sin respaldo (Ostend, Jayco, ManyPixels).
 - Emojis en títulos (ManyPixels, Locomotive).
 - Fotos de stock sonrientes y mascotas sin relación (OneNine).

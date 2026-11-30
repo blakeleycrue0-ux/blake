@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blake Networks | Diseño web en Mallorca para negocios</title>
+  <meta name="description" content="Webs para restaurantes, tiendas y servicios de Mallorca. Más de 100 clientes. Precio cerrado desde 400 €. Diseño a medida, pensado para el móvil. Pide presupuesto.">
+  <meta name="theme-color" content="#F2F8F8">
+  <link rel="canonical" href="https://websfgh.netlify.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="Blake Networks">
+  <meta property="og:title" content="Blake Networks | Diseño web en Mallorca para negocios">
+  <meta property="og:description" content="Webs para restaurantes, tiendas y servicios de Mallorca. Más de 100 clientes. Precio cerrado desde 400 €. Pide presupuesto.">
+  <meta property="og:url" content="https://websfgh.netlify.app/">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LocalBusiness",
+      "@id": "https://websfgh.netlify.app/#negocio",
+      "name": "Blake Networks",
+      "description": "Diseño y desarrollo de webs a medida para restaurantes, tiendas y servicios de Mallorca.",
+      "url": "https://websfgh.netlify.app/",
+      "areaServed": {
+        "@type": "AdministrativeArea",
+        "name": "Mallorca"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Mallorca",
+        "addressRegion": "Illes Balears",
+        "addressCountry": "ES"
+      },
+      "sameAs": [
+        "https://www.instagram.com/blake.networks/"
+      ]
+    },
+    {
+      "@type": "Service",
+      "name": "Web para restaurante",
+      "serviceType": "Diseño y desarrollo web",
+      "description": "Web a medida para restaurantes, bares y cafeterías: carta, horario, ubicación, contacto o reserva, adaptada a móvil.",
+      "provider": {
+        "@id": "https://websfgh.netlify.app/#negocio"
+      },
+      "areaServed": "Mallorca",
+      "offers": {
+        "@type": "Offer",
+        "priceCurrency": "EUR",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "minPrice": 400,
+          "priceCurrency": "EUR"
+        }
+      }
+    },
+    {
+      "@type": "Service",
+      "name": "Web para negocio local",
+      "serviceType": "Diseño y desarrollo web",
+      "description": "Web a medida para tiendas, talleres, clínicas y servicios: presentación, servicios, zona de trabajo y contacto.",
+      "provider": {
+        "@id": "https://websfgh.netlify.app/#negocio"
+      },
+      "areaServed": "Mallorca"
+    },
+    {
+      "@type": "Service",
+      "name": "Mantenimiento web",
+      "serviceType": "Mantenimiento web",
+      "description": "Hosting, actualizaciones, copias de seguridad y cambios de contenido básicos.",
+      "provider": {
+        "@id": "https://websfgh.netlify.app/#negocio"
+      },
+      "areaServed": "Mallorca",
+      "offers": {
+        "@type": "Offer",
+        "priceCurrency": "EUR",
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": 25,
+          "priceCurrency": "EUR",
+          "billingDuration": "P1M",
+          "unitCode": "MON"
+        }
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <!-- Logo de Blake Networks (siete elipses), definido una vez y reutilizado -->
+  <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+    <symbol id="logo-mark" viewBox="0 0 310 370">
+      <ellipse cx="97.6" cy="113.3" rx="102.6" ry="62.1" transform="rotate(57.2 97.6 113.3)"/><ellipse cx="83.1" cy="274.8" rx="64.5" ry="49.8" transform="rotate(-177 83.1 274.8)"/><ellipse cx="223.8" cy="128.6" rx="61.2" ry="31.6" transform="rotate(86.5 223.8 128.6)"/><ellipse cx="194.2" cy="241.1" rx="34.9" ry="27.3" transform="rotate(103.2 194.2 241.1)"/><ellipse cx="172" cy="323.6" rx="30.6" ry="20.8" transform="rotate(136.1 172 323.6)"/><ellipse cx="255" cy="221" rx="29.1" ry="15.7" transform="rotate(103.6 255 221)"/><ellipse cx="230.7" cy="290.1" rx="23.6" ry="12.1" transform="rotate(119.9 230.7 290.1)"/>
+    </symbol>
+  </svg>
+
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <div class="promo-bar" id="promo-bar" data-promo role="region" aria-label="Oferta Cyber Monday">
+    <p>Cyber Monday: 50&nbsp;% de descuento en tu web de restaurante. <a data-instagram href="https://www.instagram.com/blake.networks/" target="_blank" rel="noopener">Escríbenos hoy por Instagram<span class="sr-only"> (se abre en una pestaña nueva)</span></a>.</p>
+  </div>
+
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a class="logo" href="#inicio" aria-label="Blake Networks, inicio">
+        <svg class="logo__mark" viewBox="0 0 310 370" aria-hidden="true"><use href="#logo-mark"/></svg>
+        <span>Blake Networks</span>
+      </a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu" hidden>
+        <span class="menu-btn__label">Menú</span>
+        <span class="menu-btn__bars" aria-hidden="true"></span>
+      </button>
+      <nav class="nav" id="menu" aria-label="Principal">
+        <ul class="nav__list">
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#clientes">Clientes</a></li>
+          <li><a href="#precios">Precios</a></li>
+          <li><a href="#preguntas">Preguntas</a></li>
+        </ul>
+        <a class="btn btn--primary btn--sm" href="#presupuesto">Pide presupuesto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="inicio" aria-labelledby="hero-titulo">
+      <div class="hero__bg" aria-hidden="true">
+        <svg class="hero__mark" viewBox="0 0 310 370" focusable="false">
+          <g class="mk mk1"><ellipse cx="97.6" cy="113.3" rx="102.6" ry="62.1" transform="rotate(57.2 97.6 113.3)"/></g>
+          <g class="mk mk2"><ellipse cx="83.1" cy="274.8" rx="64.5" ry="49.8" transform="rotate(-177 83.1 274.8)"/></g>
+          <g class="mk mk3"><ellipse cx="223.8" cy="128.6" rx="61.2" ry="31.6" transform="rotate(86.5 223.8 128.6)"/></g>
+          <g class="mk mk4"><ellipse cx="194.2" cy="241.1" rx="34.9" ry="27.3" transform="rotate(103.2 194.2 241.1)"/></g>
+          <g class="mk mk5"><ellipse cx="172" cy="323.6" rx="30.6" ry="20.8" transform="rotate(136.1 172 323.6)"/></g>
+          <g class="mk mk6"><ellipse cx="255" cy="221" rx="29.1" ry="15.7" transform="rotate(103.6 255 221)"/></g>
+          <g class="mk mk7"><ellipse cx="230.7" cy="290.1" rx="23.6" ry="12.1" transform="rotate(119.9 230.7 290.1)"/></g>
+        </svg>
+      </div>
+
+      <div class="container hero__grid">
+        <div class="hero__text">
+          <p class="eyebrow">Diseño web en Mallorca</p>
+          <p class="promo-tag" data-promo><span class="promo-tag__dot" aria-hidden="true"></span>Cyber Monday · 50&nbsp;% de descuento</p>
+          <h1 id="hero-titulo" class="hero__title">Webs para negocios de Mallorca <em>que hacen que te escriban.</em></h1>
+          <p class="lead">Diseñamos y programamos webs para restaurantes, tiendas y servicios de la isla. Rápidas, claras en el móvil y con precio cerrado desde <span data-price="from">200&nbsp;€</span>.</p>
+          <div class="actions">
+            <a class="btn btn--primary" href="#presupuesto"><span>Pide presupuesto</span><svg class="btn__arrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a class="btn btn--ghost" href="#precios">Ver precios</a>
+          </div>
+          <ul class="facts">
+            <li>Precio cerrado antes de empezar</li>
+            <li>Pensada primero para el móvil</li>
+            <li>La web y el dominio son tuyos</li>
+          </ul>
+        </div>
+
+        <div class="proof" id="proof">
+          <svg class="proof__mark" viewBox="0 0 310 370" aria-hidden="true"><use href="#logo-mark"/></svg>
+          <p class="proof__num"><span aria-hidden="true">+100</span><span class="sr-only">Más de 100</span></p>
+          <span class="proof__line" aria-hidden="true"></span>
+          <p class="proof__text">clientes ya tienen su web hecha por Blake Networks</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SERVICIOS ============ -->
+    <section class="section" id="servicios" aria-labelledby="servicios-titulo">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Servicios</p>
+          <h2 id="servicios-titulo">Tres formas de empezar</h2>
+          <p class="section-intro">Elige la que se parece a tu negocio. Si dudas, cuéntanoslo y te decimos cuál encaja.</p>
+        </div>
+
+        <div class="packages">
+          <article class="pack pack--main on-dark" data-reveal>
+            <svg class="pack__mark" viewBox="0 0 310 370" aria-hidden="true"><use href="#logo-mark"/></svg>
+            <header class="pack__head">
+              <p class="pack__tag">Para restaurantes, bares y cafeterías</p>
+              <h3>Web para restaurante</h3>
+              <p class="pack__price"><span class="price"><s class="price__old" data-promo><span class="sr-only">Precio original: </span><span data-price="old">400&nbsp;€</span></s> <span class="sr-only" data-promo>Precio de oferta: </span><span data-price="now">200&nbsp;€</span></span><span class="pack__terms"><span>Pago único</span> <span aria-hidden="true">·</span> <span>Plazo orientativo: 2 a 3 semanas</span></span></p>
+            </header>
+            <p class="pack__lead">Para que te encuentren, vean la carta y reserven o te escriban desde el móvil.</p>
+            <div class="pack__lists">
+              <div>
+                <h4>Incluye</h4>
+                <ul class="list list--yes">
+                  <li>Diseño propio, sin plantillas</li>
+                  <li>Inicio, carta, horario y ubicación, galería y contacto</li>
+                  <li>Botón de reserva o de contacto en cada pantalla</li>
+                  <li>Adaptación a móvil y tablet</li>
+                  <li>Puesta en marcha en tu dominio</li>
+                </ul>
+              </div>
+              <div>
+                <h4>Queda fuera</h4>
+                <ul class="list list--no">
+                  <li>Fotografía profesional</li>
+                  <li>Sistema de reservas con pago</li>
+                  <li>Tienda online</li>
+                  <li>Otros idiomas (se presupuestan aparte)</li>
+                </ul>
+              </div>
+            </div>
+            <a class="btn btn--primary" href="#presupuesto">Pide presupuesto</a>
+          </article>
+
+          <article class="pack pack--side" data-reveal>
+            <header class="pack__head">
+              <p class="pack__tag">Para tiendas, talleres, clínicas y servicios</p>
+              <h3>Web para negocio local</h3>
+              <p class="pack__price"><span class="price price--text">Presupuesto a medida</span><span class="pack__terms">Plazo orientativo: 2 a 4 semanas</span></p>
+            </header>
+            <p class="pack__lead">Para quien quiere explicar qué hace y que lo llamen.</p>
+            <h4>Incluye</h4>
+            <ul class="list list--yes">
+              <li>Presentación y servicios</li>
+              <li>Zona de trabajo y mapa</li>
+              <li>Formulario de contacto</li>
+              <li>Adaptación a móvil</li>
+              <li>Puesta en marcha</li>
+            </ul>
+            <h4>Queda fuera</h4>
+            <ul class="list list--no">
+              <li>Tienda online</li>
+              <li>Área privada de clientes</li>
+              <li>Textos largos (los escribimos si lo pides, aparte)</li>
+            </ul>
+            <a class="btn btn--ghost" href="#presupuesto">Pide presupuesto</a>
+          </article>
+
+          <article class="pack pack--strip" data-reveal>
+            <div class="strip__title">
+              <p class="pack__tag">Opcional, después de publicar</p>
+              <h3>Mantenimiento</h3>
+            </div>
+            <p class="pack__price"><span class="price price--sm" data-price="maint" data-suffix=" / mes">25&nbsp;€ / mes</span></p>
+            <div class="strip__text">
+              <p>Para que no tengas que preocuparte de la web después de publicarla.</p>
+              <p class="strip__inc"><b>Incluye:</b> hosting, actualizaciones, copias de seguridad y cambios de contenido básicos.</p>
+              <p class="strip__inc muted"><b>Queda fuera:</b> rediseños, páginas nuevas y campañas de publicidad.</p>
+            </div>
+            <a class="btn btn--ghost" href="#presupuesto">Pide presupuesto</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CÓMO TRABAJAMOS ============ -->
+    <section class="section section--tint" id="proceso" aria-labelledby="proceso-titulo">
+      <div class="container proceso">
+        <div class="proceso__head" data-reveal>
+          <p class="eyebrow">Cómo trabajamos</p>
+          <h2 id="proceso-titulo">Cinco pasos, sin sorpresas</h2>
+          <p class="section-intro">Estos son los plazos orientativos de una web sencilla. Los confirmamos en el presupuesto.</p>
+        </div>
+        <ol class="steps">
+          <li class="step" data-reveal>
+            <span class="step__n" aria-hidden="true">1</span>
+            <div class="step__body">
+              <div class="step__top"><h3>Hablamos</h3><span class="tag">30 minutos</span></div>
+              <p>Escuchamos qué haces, a quién quieres llegar y qué quieres que pase cuando alguien entre en tu web.</p>
+              <p class="step__you"><b>Tú:</b> cuéntanos tu negocio y enséñanos webs que te gusten y que no.</p>
+            </div>
+          </li>
+          <li class="step" data-reveal>
+            <span class="step__n" aria-hidden="true">2</span>
+            <div class="step__body">
+              <div class="step__top"><h3>Presupuesto cerrado</h3><span class="tag">1 a 2 días</span></div>
+              <p>Te enviamos por escrito qué incluye, cuánto cuesta y cuándo estaría lista.</p>
+              <p class="step__you"><b>Tú:</b> aceptas o pides cambios.</p>
+            </div>
+          </li>
+          <li class="step" data-reveal>
+            <span class="step__n" aria-hidden="true">3</span>
+            <div class="step__body">
+              <div class="step__top"><h3>Contenido</h3><span class="tag">3 a 7 días</span></div>
+              <p>Recogemos tus textos, tu carta y tus fotos. Si no los tienes, te decimos cómo conseguirlos o los preparamos por un coste acordado.</p>
+              <p class="step__you"><b>Tú:</b> envía lo que tengas, aunque sea por WhatsApp.</p>
+            </div>
+          </li>
+          <li class="step" data-reveal>
+            <span class="step__n" aria-hidden="true">4</span>
+            <div class="step__body">
+              <div class="step__top"><h3>Diseño y desarrollo</h3><span class="tag">1 a 2 semanas</span></div>
+              <p>Diseñamos y programamos la web y te la enseñamos en un enlace privado. Incluye una ronda de cambios.</p>
+              <p class="step__you"><b>Tú:</b> revísala en el móvil y dinos todos los cambios de una vez.</p>
+            </div>
+          </li>
+          <li class="step" data-reveal>
+            <span class="step__n" aria-hidden="true">5</span>
+            <div class="step__body">
+              <div class="step__top"><h3>Puesta en marcha</h3><span class="tag">1 a 2 días</span></div>
+              <p>Publicamos en tu dominio, comprobamos que todo funciona y te explicamos cómo pedir cambios.</p>
+              <p class="step__you"><b>Tú:</b> danos acceso a tu dominio o decide registrar uno nuevo.</p>
+            </div>
+          </li>
+        </ol>
+        <p class="proceso__cta" data-reveal><a class="btn btn--primary" href="#presupuesto">Pide presupuesto</a></p>
+      </div>
+    </section>
+
+    <!-- ============ CLIENTES ============ -->
+    <section class="section" id="clientes" aria-labelledby="clientes-titulo">
+      <div class="container">
+        <div class="clientes on-dark" data-reveal>
+          <svg class="clientes__mark" viewBox="0 0 310 370" aria-hidden="true"><use href="#logo-mark"/></svg>
+          <div class="clientes__text">
+            <p class="eyebrow">Clientes</p>
+            <h2 id="clientes-titulo">Más de 100 clientes ya tienen su web</h2>
+            <p class="section-intro">Negocios de todo tipo han confiado en Blake Networks. Cada web se diseña a medida, sin plantillas, y tú te quedas con ella.</p>
+            <a class="btn btn--primary" href="#presupuesto">Pide presupuesto</a>
+          </div>
+          <p class="clientes__num" aria-hidden="true">+100</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PRECIOS ============ -->
+    <section class="section section--tint" id="precios" aria-labelledby="precios-titulo">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Precios</p>
+          <h2 id="precios-titulo">Lo que cuesta, escrito</h2>
+          <p class="section-intro">Sin letra pequeña: qué incluye cada precio, qué no y qué se paga aparte.</p>
+        </div>
+
+        <article class="offer" id="oferta" data-reveal aria-labelledby="oferta-titulo">
+          <p class="offer__badge" data-promo>Cyber Monday · 50&nbsp;% de descuento</p>
+          <div class="offer__body">
+            <h3 id="oferta-titulo">Web para restaurante</h3>
+            <p class="offer__price">
+              <s class="offer__old" data-promo><span class="sr-only">Precio original: </span><span data-price="old">400&nbsp;€</span></s>
+              <span class="sr-only" data-promo>Precio de oferta: </span><span class="offer__new" data-price="now">200&nbsp;€</span>
+            </p>
+            <p class="offer__terms">Pago único<span data-promo> · Oferta de hoy</span></p>
+            <p class="offer__text">Diseño propio, carta, horario y ubicación, galería, contacto y puesta en marcha, adaptado a móvil.</p>
+          </div>
+          <a class="btn btn--accent btn--xl" href="#presupuesto"><span>Pide presupuesto</span><svg class="btn__arrow" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </article>
+
+        <div class="table-wrap" data-reveal>
+          <table class="ptable">
+            <caption class="sr-only">Comparación de precio, forma de pago, plazo y alcance de los tres servicios</caption>
+            <thead>
+              <tr>
+                <td></td>
+                <th scope="col">Web para restaurante</th>
+                <th scope="col">Web para negocio local</th>
+                <th scope="col">Mantenimiento</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Precio</th>
+                <td data-label="Web para restaurante"><span class="ptable__price"><s class="price__old price__old--sm" data-promo><span class="sr-only">Precio original: </span><span data-price="old">400&nbsp;€</span></s> <span class="sr-only" data-promo>Precio de oferta: </span><span data-price="now">200&nbsp;€</span></span></td>
+                <td data-label="Web para negocio local"><span class="ptable__price ptable__price--text">Presupuesto a medida</span></td>
+                <td data-label="Mantenimiento"><span class="ptable__price" data-price="maint" data-suffix=" al mes">25&nbsp;€ al mes</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Cómo se paga</th>
+                <td data-label="Web para restaurante">Pago único</td>
+                <td data-label="Web para negocio local">Pago único</td>
+                <td data-label="Mantenimiento">Mensual</td>
+              </tr>
+              <tr>
+                <th scope="row">Plazo orientativo</th>
+                <td data-label="Web para restaurante">2 a 3 semanas</td>
+                <td data-label="Web para negocio local">2 a 4 semanas</td>
+                <td data-label="Mantenimiento">Desde que publicamos tu web</td>
+              </tr>
+              <tr>
+                <th scope="row">Incluye</th>
+                <td data-label="Web para restaurante">Diseño propio, carta, horario y ubicación, galería, contacto, adaptación a móvil y puesta en marcha</td>
+                <td data-label="Web para negocio local">Presentación, servicios, zona de trabajo, formulario de contacto, adaptación a móvil y puesta en marcha</td>
+                <td data-label="Mantenimiento">Hosting, actualizaciones, copias de seguridad y cambios de contenido básicos</td>
+              </tr>
+              <tr>
+                <th scope="row">No incluye</th>
+                <td data-label="Web para restaurante">Fotografía profesional, reservas con pago, tienda online, otros idiomas</td>
+                <td data-label="Web para negocio local">Tienda online, área privada de clientes, textos largos</td>
+                <td data-label="Mantenimiento">Rediseños, páginas nuevas, campañas de publicidad</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="price-notes">
+          <div class="note" data-reveal>
+            <h3>Se paga aparte, solo si lo necesitas</h3>
+            <ul class="list list--yes">
+              <li>Dominio: una vez al año, a tu nombre</li>
+              <li>Fotografía profesional</li>
+              <li>Traducciones a otros idiomas</li>
+              <li>Textos largos</li>
+            </ul>
+          </div>
+          <div class="note" data-reveal>
+            <h3>Antes de empezar</h3>
+            <ul class="list list--yes">
+              <li>Recibes siempre el presupuesto por escrito y cerrado.</li>
+              <li>Si algo no está incluido, te lo decimos antes de que lo aceptes.</li>
+            </ul>
+          </div>
+        </div>
+        <p class="works__cta" data-reveal><a class="btn btn--primary" href="#presupuesto">Pide presupuesto</a></p>
+      </div>
+    </section>
+
+    <!-- ============ PREGUNTAS FRECUENTES ============ -->
+    <section class="section" id="preguntas" aria-labelledby="preguntas-titulo">
+      <div class="container faq">
+        <div class="faq__head" data-reveal>
+          <p class="eyebrow">Preguntas frecuentes</p>
+          <h2 id="preguntas-titulo">Lo que suelen preguntarnos</h2>
+          <p class="section-intro">Si no encuentras la tuya, <a href="#presupuesto">escríbenos</a>.</p>
+        </div>
+        <div class="faq__list" data-reveal>
+          <details>
+            <summary>¿Cuánto tarda mi web?</summary>
+            <p>Una web sencilla, entre 2 y 4 semanas desde que tenemos tus textos y tus fotos. Lo que más alarga el plazo es esperar el contenido, así que cuanto antes lo tengamos, antes se publica.</p>
+          </details>
+          <details>
+            <summary>¿Qué pasa con el dominio?</summary>
+            <p>El dominio (por ejemplo, minegocio.es) se registra a tu nombre. Tú eres el titular y puedes llevártelo cuando quieras. Se paga aparte, una vez al año.</p>
+          </details>
+          <details>
+            <summary>¿Dónde se aloja la web?</summary>
+            <p>Con el mantenimiento mensual, el hosting va incluido y nos ocupamos de él. Si prefieres no contratarlo, te entregamos la web para que la alojes donde quieras.</p>
+          </details>
+          <details>
+            <summary>¿Puedo cambiar cosas después?</summary>
+            <p>Sí. Con el mantenimiento, los cambios básicos de contenido (carta, horario, fotos, textos) van incluidos. Los cambios grandes se presupuestan antes de hacerlos.</p>
+          </details>
+          <details>
+            <summary>¿Se puede hacer en varios idiomas?</summary>
+            <p>Sí. En Mallorca es habitual y lo tenemos en cuenta. Cada idioma extra se presupuesta aparte, porque hay que traducir y revisar los textos.</p>
+          </details>
+          <details>
+            <summary>¿Necesito el mantenimiento?</summary>
+            <p>No es obligatorio, pero lo recomendamos. Una web sin actualizar se vuelve lenta e insegura con el tiempo, y las cartas y los horarios cambian.</p>
+          </details>
+          <details>
+            <summary>¿Y si no me gusta el diseño?</summary>
+            <p>Te enseñamos la web en un enlace privado antes de publicar nada, con una ronda de cambios incluida. Si después sigue sin convencerte, lo hablamos.</p>
+          </details>
+          <details>
+            <summary>¿Tengo que tener los textos y las fotos listos?</summary>
+            <p>No hace falta que estén perfectos. Con lo que tengas empezamos, y te ayudamos a ordenar la carta y a elegir las fotos. Si necesitas que redactemos o fotografiemos, se presupuesta aparte.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PRESUPUESTO (FORMULARIO) ============ -->
+    <section class="section section--dark on-dark" id="presupuesto" aria-labelledby="presupuesto-titulo">
+      <div class="dark__bg" aria-hidden="true">
+        <svg class="dark__mark" viewBox="0 0 310 370" focusable="false">
+          <g class="mk mk1"><ellipse cx="97.6" cy="113.3" rx="102.6" ry="62.1" transform="rotate(57.2 97.6 113.3)"/></g>
+          <g class="mk mk2"><ellipse cx="83.1" cy="274.8" rx="64.5" ry="49.8" transform="rotate(-177 83.1 274.8)"/></g>
+          <g class="mk mk3"><ellipse cx="223.8" cy="128.6" rx="61.2" ry="31.6" transform="rotate(86.5 223.8 128.6)"/></g>
+          <g class="mk mk4"><ellipse cx="194.2" cy="241.1" rx="34.9" ry="27.3" transform="rotate(103.2 194.2 241.1)"/></g>
+          <g class="mk mk5"><ellipse cx="172" cy="323.6" rx="30.6" ry="20.8" transform="rotate(136.1 172 323.6)"/></g>
+          <g class="mk mk6"><ellipse cx="255" cy="221" rx="29.1" ry="15.7" transform="rotate(103.6 255 221)"/></g>
+          <g class="mk mk7"><ellipse cx="230.7" cy="290.1" rx="23.6" ry="12.1" transform="rotate(119.9 230.7 290.1)"/></g>
+        </svg>
+      </div>
+      <div class="container contact">
+        <div class="contact__intro" data-reveal>
+          <p class="eyebrow">Presupuesto</p>
+          <h2 id="presupuesto-titulo">Cuéntanos qué necesitas</h2>
+          <p class="section-intro">Rellénalo en dos minutos. Te respondemos con una propuesta y un precio cerrado.</p>
+
+          <h3 class="contact__sub">Qué pasa después</h3>
+          <ol class="after">
+            <li>Leemos tu mensaje.</li>
+            <li>Te escribimos para aclarar lo que falte.</li>
+            <li>Te enviamos el presupuesto cerrado, por escrito.</li>
+          </ol>
+
+          <p class="contact__alt">Si prefieres, escríbenos por Instagram: <a data-instagram href="https://www.instagram.com/blake.networks/" target="_blank" rel="noopener">@blake.networks<span class="sr-only"> (se abre en una pestaña nueva)</span></a></p>
+          <p class="contact__alt" id="contact-email" hidden>Email: <a href="#"></a></p>
+        </div>
+
+        <div class="form-card" data-reveal>
+          <form class="form" id="form" novalidate>
+            <noscript><p class="form__notice form__notice--info">Para enviar el formulario hace falta JavaScript. Mientras tanto, escríbenos por Instagram.</p></noscript>
+
+            <div class="field">
+              <label for="f-nombre">Nombre</label>
+              <input id="f-nombre" name="nombre" type="text" autocomplete="name" required aria-describedby="e-nombre" maxlength="80">
+              <p class="field__error" id="e-nombre" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="f-contacto">Email o teléfono</label>
+              <input id="f-contacto" name="contacto" type="text" inputmode="email" autocomplete="email" required aria-describedby="h-contacto e-contacto" maxlength="120">
+              <p class="field__hint" id="h-contacto">Para contestarte. Con uno basta.</p>
+              <p class="field__error" id="e-contacto" hidden></p>
+            </div>
+
+            <div class="field__row">
+              <div class="field">
+                <label for="f-tipo">Tipo de negocio</label>
+                <select id="f-tipo" name="tipo" required aria-describedby="e-tipo">
+                  <option value="" selected>Elige una opción</option>
+                  <option>Restaurante o bar</option>
+                  <option>Cafetería</option>
+                  <option>Tienda</option>
+                  <option>Servicios (taller, clínica, reformas…)</option>
+                  <option>Club o asociación</option>
+                  <option>Otro</option>
+                </select>
+                <p class="field__error" id="e-tipo" hidden></p>
+              </div>
+              <div class="field">
+                <label for="f-presupuesto">Presupuesto orientativo</label>
+                <select id="f-presupuesto" name="presupuesto" required aria-describedby="e-presupuesto">
+                  <option value="" selected>Elige una opción</option>
+                  <option>Menos de 400 €</option>
+                  <option>De 400 a 800 €</option>
+                  <option>De 800 a 1.500 €</option>
+                  <option>Más de 1.500 €</option>
+                  <option>Todavía no lo sé</option>
+                </select>
+                <p class="field__error" id="e-presupuesto" hidden></p>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="f-mensaje">Mensaje <span class="field__opt">(opcional)</span></label>
+              <textarea id="f-mensaje" name="mensaje" rows="4" maxlength="1000"></textarea>
+            </div>
+
+            <div class="field field--check">
+              <input id="f-privacidad" name="privacidad" type="checkbox" required aria-describedby="e-privacidad">
+              <label for="f-privacidad">He leído y acepto la <a href="privacidad.html">política de privacidad</a>.</label>
+              <p class="field__error" id="e-privacidad" hidden></p>
+            </div>
+
+            <!-- Trampa para bots: las personas no la ven ni la rellenan -->
+            <div class="hp" aria-hidden="true"><label for="f-web">No rellenes este campo</label><input id="f-web" name="web" type="text" tabindex="-1" autocomplete="off"></div>
+
+            <div class="form__notice" id="form-notice" role="status" aria-live="polite" hidden></div>
+            <button class="btn btn--primary btn--lg form__submit" id="form-submit" type="submit" disabled>Enviar solicitud</button>
+          </form>
+
+          <div class="form__done" id="form-done" tabindex="-1" hidden>
+            <h3>Gracias.</h3>
+            <p>Hemos recibido tu solicitud y te respondemos en breve.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer on-dark">
+    <div class="container footer__grid">
+      <div>
+        <p class="footer__brand"><svg class="logo__mark" viewBox="0 0 310 370" aria-hidden="true"><use href="#logo-mark"/></svg> Blake Networks</p>
+        <p class="footer__line">Diseño web en Mallorca</p>
+      </div>
+      <div>
+        <p class="footer__label">Contacto</p>
+        <ul class="footer__list">
+          <li><a data-instagram href="https://www.instagram.com/blake.networks/" target="_blank" rel="noopener">Instagram<span class="sr-only"> (se abre en una pestaña nueva)</span></a></li>
+          <li id="footer-email" hidden>Email: <a href="#"></a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer__label">Legal</p>
+        <ul class="footer__list">
+          <li><a href="aviso-legal.html">Aviso legal</a></li>
+          <li><a href="privacidad.html">Política de privacidad</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <p>© <span id="year">2026</span> Blake Networks · Mallorca</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
