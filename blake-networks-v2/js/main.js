@@ -10,7 +10,14 @@ const CONFIG = {
   formEndpoint: "",
   formFormat: "json", // "json" (Supabase, funciones propias) o "urlencoded" (Netlify Forms)
   instagram: "https://www.instagram.com/blake.networks/",
-  email: "" // Vacío = no se muestra el email
+  email: "", // Vacío = no se muestra el email
+
+  // Oferta Cyber Monday. Con promoActive = false desaparecen la barra, la etiqueta,
+  // el precio tachado y "Oferta de hoy", y se muestra "desde" + precioOriginal.
+  promoActive: true,
+  precioOriginal: 400,
+  precioOferta: 200,
+  mantenimiento: 25 // sin descuento
 };
 
 (function () {
@@ -18,6 +25,23 @@ const CONFIG = {
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ----- Oferta y precios desde CONFIG (se aplica lo primero para no mostrar valores viejos) ----- */
+  (function applyPromo() {
+    var on = CONFIG.promoActive === true;
+    var orig = Number(CONFIG.precioOriginal), oferta = Number(CONFIG.precioOferta), mant = Number(CONFIG.mantenimiento);
+    var fmt = function (n) { return n.toLocaleString("es-ES") + " €"; };
+    document.documentElement.classList.toggle("no-promo", !on);
+    $$("[data-promo]").forEach(function (el) { if (on) { el.hidden = false; } else { el.remove(); } });
+    $$("[data-price]").forEach(function (el) {
+      var kind = el.getAttribute("data-price"), txt = null;
+      if (kind === "old" && isFinite(orig)) txt = fmt(orig);
+      else if (kind === "now") { if (on && isFinite(oferta)) txt = fmt(oferta); else if (isFinite(orig)) txt = "desde " + fmt(orig); }
+      else if (kind === "from") { var v = on ? oferta : orig; if (isFinite(v)) txt = fmt(v); }
+      else if (kind === "maint" && isFinite(mant)) txt = fmt(mant) + (el.getAttribute("data-suffix") || "");
+      if (txt !== null) el.textContent = txt;
+    });
+  })();
 
   /* ----- Titular del hero: cada palabra con su índice para entrar en cascada ----- */
   var title = $(".hero__title");

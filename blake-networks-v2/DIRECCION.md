@@ -29,6 +29,8 @@ La identidad sale de los tres materiales que aportó el cliente:
 | Fondos oscuros | `--navy` / `--night` | `#022431` / `#020711` |
 | Éxito / Error | `--ok` / `--err` | `#0F6B4D` / `#B3261E` |
 
+**Excepción: azul de oferta `#2563EB`** (`--promo`, hover `#1D4ED8`). Es un azul más vivo que no sale del logo y se reserva **solo** para la oferta Cyber Monday: barra superior, etiqueta del hero, recuadro de la tarjeta de oferta y su botón. Así la oferta destaca sobre el azul petróleo del resto. Blanco sobre `#2563EB`: 5,17:1 (AA). Cuando la oferta termina, ese color desaparece de la página.
+
 Reglas: el azul petróleo es el color de acción; el aqua solo se usa como color de acento sobre fondo oscuro y como logo. No hay más de dos matices de acento a la vez.
 
 ### Contraste WCAG
@@ -46,6 +48,7 @@ Los pares de tokens se calcularon con la fórmula del estándar. Además, como e
 | Blanco sobre azul marino | 16,16 | 4,5 | AAA |
 | Aqua sobre azul marino / casi negro | 13,46 / 16,80 | 4,5 | AAA |
 | Azul marino sobre aqua (botón sobre fondo oscuro) | 13,46 | 4,5 | AAA |
+| Blanco sobre azul de oferta `#2563EB` | 5,17 | 4,5 | AA |
 | Éxito sobre fondo | 6,05 | 4,5 | AA |
 | Error sobre blanco | 6,54 | 4,5 | AA |
 | Borde de campo sobre blanco | 3,90 | 3 (no textual) | Cumple |

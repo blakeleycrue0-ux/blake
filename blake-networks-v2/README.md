@@ -36,6 +36,23 @@ snapshots/          Copias de cada hito
 - **Instagram y email:** bloque `CONFIG` al inicio de `js/main.js`. Con `email` vacío no se muestra ningún email; con valor, aparece como enlace `mailto:` en el bloque de contacto y en el pie.
 - **Dominio:** la URL canónica, Open Graph, `sitemap.xml`, `robots.txt` y el JSON-LD usan `https://websfgh.netlify.app/`. Si cambia el dominio, sustitúyelo en esos cuatro sitios.
 
+## Oferta Cyber Monday
+
+Se controla desde `CONFIG` en `js/main.js`:
+
+```js
+promoActive: true,      // false = desaparece toda la oferta
+precioOriginal: 400,
+precioOferta: 200,
+mantenimiento: 25       // sin descuento
+```
+
+- **Con `promoActive: true`:** barra azul fija arriba (48 px, no se puede cerrar), etiqueta "Cyber Monday · 50 % de descuento" encima del titular, y en Precios una tarjeta de la web para restaurante con el precio original tachado, el de oferta en grande, "Pago único · Oferta de hoy" y el botón "Pide presupuesto" en azul de acento. El precio de la tarjeta de Servicios, el de la tabla y el del subtítulo del hero también siguen la oferta.
+- **Con `promoActive: false`:** la barra, la etiqueta, el precio tachado y "Oferta de hoy" desaparecen y se muestra "desde" + `precioOriginal`. La cabecera sube a lo más alto de la página.
+- Los textos de la barra y de la etiqueta ("50 %", "Cyber Monday") están en `index.html`; si cambias el descuento o la fecha, cámbialos ahí (busca `data-promo`).
+- **La oferta no caduca sola:** hay que poner `promoActive: false` cuando termine.
+- La descripción para buscadores y los datos estructurados siguen diciendo "desde 400 €" (precio normal). Es intencionado: así no se publican como precio habitual los 200 € de una oferta temporal.
+
 ## Conectar el formulario
 
 Ahora el formulario funciona en **modo de prueba**: valida y muestra un aviso, pero no envía nada, porque `CONFIG.formEndpoint` está vacío. Cuando decidas dónde recibirlo, rellena `formEndpoint` (y `formFormat`) en `js/main.js`:

@@ -1,6 +1,22 @@
 # DECISIONES
 
-## Rediseño con la identidad del logo (última revisión)
+## Oferta Cyber Monday
+
+El cliente pidió una oferta visible y prioritaria. Decisiones:
+
+41. **Se controla desde `CONFIG`** (`promoActive`, `precioOriginal`, `precioOferta`, `mantenimiento`) como se pidió. Todos los precios de la página salen de ahí: tarjeta de oferta, tarjeta de servicios, tabla, subtítulo del hero y mantenimiento. Con `promoActive = false`, los elementos de oferta se quitan del documento y la cabecera sube.
+42. **Barra fija de 48 px, no se puede cerrar,** con el azul `#2563EB` pedido, texto blanco en negrita de 16 px. La cabecera queda fija justo debajo (variable `--promo-h`) y el menú móvil la respeta. "Escríbenos hoy por Instagram" es un enlace al Instagram.
+43. **Desviación: 14 px por debajo de 480 px de ancho.** A 16 px el texto necesita tres líneas en móvil y no cabe en 48 px. Con 14 px cabe en dos líneas de 360 a 479 px. De 480 px en adelante es de 16 px.
+44. **El azul de oferta no sale del logo.** Se reserva solo a la oferta (barra, etiqueta, recuadro de la tarjeta y su botón) para que destaque sobre el azul petróleo. Ver `DIRECCION.md`.
+45. **En Precios hay una tarjeta nueva de oferta,** porque esa sección era una tabla comparativa y la tarjeta que se pedía no existía. Va encima de la tabla. Su botón es el más grande de la página y el único en azul de oferta, con un aro que pulsa despacio (solo si no hay preferencia de movimiento reducido).
+46. **Por defecto el HTML trae la oferta activada,** igual que `CONFIG`. Sin JavaScript se ve la oferta con 200 €; con JavaScript manda `CONFIG`.
+47. **Buscadores y datos estructurados siguen en "desde 400 €"** (descripción, Open Graph y JSON-LD), para no publicar como precio habitual el de una oferta temporal.
+48. **La oferta no caduca sola.** No pediste fecha de fin, así que no la añadí; hay que poner `promoActive = false` cuando termine.
+49. **El 400 € tachado tiene que ser el precio real anterior.** En España, anunciar una rebaja exige que el precio anterior sea real. Conviene confirmarlo y, si se quiere, indicar hasta cuándo dura la oferta (ver `INFORME.md`).
+
+---
+
+## Rediseño con la identidad del logo
 
 El cliente vio la primera versión y pidió: usar los colores de su logo (blanco y azul), un aspecto más moderno y con más movimiento, **ningún placeholder** (ni marcadores ni webs de ejemplo) y nada de pagos con Stripe. Aportó tres imágenes: el logo (dos versiones) y un degradado azul. Estas decisiones **sustituyen** a las de dirección de arte y movimiento más abajo cuando se contradicen.
 

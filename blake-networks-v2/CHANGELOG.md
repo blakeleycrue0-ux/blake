@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## Oferta Cyber Monday (`snapshots/07-cyber-monday/`)
+- Barra superior fija de 48 px en azul `#2563EB`, texto blanco en negrita, sin botón de cierre; la cabecera queda debajo.
+- Etiqueta "Cyber Monday · 50 % de descuento" encima del titular del hero.
+- Tarjeta de oferta en Precios: 400 € tachado, 200 € en grande, "Pago único · Oferta de hoy" y botón "Pide presupuesto" en azul de acento, el más grande de la página.
+- Los precios del hero, de la tarjeta de servicios y de la tabla siguen la oferta.
+- `CONFIG`: `promoActive`, `precioOriginal`, `precioOferta`, `mantenimiento` (25 €, sin descuento). Con `promoActive = false` desaparece toda la oferta y se muestra "desde 400 €".
+- Medido: 29 pruebas de la oferta (incluido el interruptor y la lectura de precios desde `CONFIG`), 28 funcionales, 13 de pulido, Lighthouse 100/100/100/100, HTML válido y sin errores con la política de seguridad real.
+
 ## Rediseño con la identidad del logo (`snapshots/06-identidad-logo/`)
 - Nueva paleta blanco, aqua y azul petróleo sacada del logo y del degradado del cliente; hero en degradado claro a oscuro.
 - Logo vectorizado (7 elipses) en cabecera, favicon, tarjetas y fondos; en el hero y el contacto cada elipse flota a su ritmo.

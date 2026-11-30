@@ -106,6 +106,10 @@
 
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
+  <div class="promo-bar" id="promo-bar" data-promo role="region" aria-label="Oferta Cyber Monday">
+    <p>Cyber Monday: 50&nbsp;% de descuento en tu web de restaurante. <a data-instagram href="https://www.instagram.com/blake.networks/" target="_blank" rel="noopener">Escríbenos hoy por Instagram<span class="sr-only"> (se abre en una pestaña nueva)</span></a>.</p>
+  </div>
+
   <header class="header" id="header">
     <div class="container header__inner">
       <a class="logo" href="#inicio" aria-label="Blake Networks, inicio">
@@ -146,8 +150,9 @@
       <div class="container hero__grid">
         <div class="hero__text">
           <p class="eyebrow">Diseño web en Mallorca</p>
+          <p class="promo-tag" data-promo><span class="promo-tag__dot" aria-hidden="true"></span>Cyber Monday · 50&nbsp;% de descuento</p>
           <h1 id="hero-titulo" class="hero__title">Webs para negocios de Mallorca <em>que hacen que te escriban.</em></h1>
-          <p class="lead">Diseñamos y programamos webs para restaurantes, tiendas y servicios de la isla. Rápidas, claras en el móvil y con precio cerrado desde 400&nbsp;€.</p>
+          <p class="lead">Diseñamos y programamos webs para restaurantes, tiendas y servicios de la isla. Rápidas, claras en el móvil y con precio cerrado desde <span data-price="from">200&nbsp;€</span>.</p>
           <div class="actions">
             <a class="btn btn--primary" href="#presupuesto"><span>Pide presupuesto</span><svg class="btn__arrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
             <a class="btn btn--ghost" href="#trabajo">Ver trabajos</a>
@@ -187,7 +192,7 @@
             <header class="pack__head">
               <p class="pack__tag">Para restaurantes, bares y cafeterías</p>
               <h3>Web para restaurante</h3>
-              <p class="pack__price"><span class="price">desde 400&nbsp;€</span><span class="pack__terms"><span>Pago único</span> <span aria-hidden="true">·</span> <span>Plazo orientativo: 2 a 3 semanas</span></span></p>
+              <p class="pack__price"><span class="price"><s class="price__old" data-promo><span class="sr-only">Precio original: </span><span data-price="old">400&nbsp;€</span></s> <span class="sr-only" data-promo>Precio de oferta: </span><span data-price="now">200&nbsp;€</span></span><span class="pack__terms"><span>Pago único</span> <span aria-hidden="true">·</span> <span>Plazo orientativo: 2 a 3 semanas</span></span></p>
             </header>
             <p class="pack__lead">Para que te encuentren, vean la carta y reserven o te escriban desde el móvil.</p>
             <div class="pack__lists">
@@ -243,7 +248,7 @@
               <p class="pack__tag">Opcional, después de publicar</p>
               <h3>Mantenimiento</h3>
             </div>
-            <p class="pack__price"><span class="price price--sm">25&nbsp;€ / mes</span></p>
+            <p class="pack__price"><span class="price price--sm" data-price="maint" data-suffix=" / mes">25&nbsp;€ / mes</span></p>
             <div class="strip__text">
               <p>Para que no tengas que preocuparte de la web después de publicarla.</p>
               <p class="strip__inc"><b>Incluye:</b> hosting, actualizaciones, copias de seguridad y cambios de contenido básicos.</p>
@@ -358,6 +363,20 @@
           <p class="section-intro">Sin letra pequeña: qué incluye cada precio, qué no y qué se paga aparte.</p>
         </div>
 
+        <article class="offer" id="oferta" data-reveal aria-labelledby="oferta-titulo">
+          <p class="offer__badge" data-promo>Cyber Monday · 50&nbsp;% de descuento</p>
+          <div class="offer__body">
+            <h3 id="oferta-titulo">Web para restaurante</h3>
+            <p class="offer__price">
+              <s class="offer__old" data-promo><span class="sr-only">Precio original: </span><span data-price="old">400&nbsp;€</span></s>
+              <span class="sr-only" data-promo>Precio de oferta: </span><span class="offer__new" data-price="now">200&nbsp;€</span>
+            </p>
+            <p class="offer__terms">Pago único<span data-promo> · Oferta de hoy</span></p>
+            <p class="offer__text">Diseño propio, carta, horario y ubicación, galería, contacto y puesta en marcha, adaptado a móvil.</p>
+          </div>
+          <a class="btn btn--accent btn--xl" href="#presupuesto"><span>Pide presupuesto</span><svg class="btn__arrow" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </article>
+
         <div class="table-wrap" data-reveal>
           <table class="ptable">
             <caption class="sr-only">Comparación de precio, forma de pago, plazo y alcance de los tres servicios</caption>
@@ -372,9 +391,9 @@
             <tbody>
               <tr>
                 <th scope="row">Precio</th>
-                <td data-label="Web para restaurante"><span class="ptable__price">desde 400&nbsp;€</span></td>
+                <td data-label="Web para restaurante"><span class="ptable__price"><s class="price__old price__old--sm" data-promo><span class="sr-only">Precio original: </span><span data-price="old">400&nbsp;€</span></s> <span class="sr-only" data-promo>Precio de oferta: </span><span data-price="now">200&nbsp;€</span></span></td>
                 <td data-label="Web para negocio local"><span class="ptable__price ptable__price--text">Presupuesto a medida</span></td>
-                <td data-label="Mantenimiento"><span class="ptable__price">25&nbsp;€ al mes</span></td>
+                <td data-label="Mantenimiento"><span class="ptable__price" data-price="maint" data-suffix=" al mes">25&nbsp;€ al mes</span></td>
               </tr>
               <tr>
                 <th scope="row">Cómo se paga</th>

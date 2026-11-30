@@ -8,10 +8,35 @@
 4. Medido en local: contraste real sobre el degradado sin ningún texto por debajo del mínimo, Lighthouse 100/100/100/100, 28 pruebas funcionales correctas y sin errores con la política de seguridad real.
 5. Faltan datos reales que no he querido inventar (precio del paquete para negocio local, email, datos fiscales de los textos legales, un caso de restaurante). Están al final.
 
+## Oferta Cyber Monday (última actualización)
+
+Implementada como la pediste y controlada desde `CONFIG` en `js/main.js`: `promoActive = true`, `precioOriginal = 400`, `precioOferta = 200`, `mantenimiento = 25` (sin descuento).
+
+| Elemento | Qué hace |
+| --- | --- |
+| Barra superior | Fija, 48 px, fondo `#2563EB`, texto blanco en negrita de 16 px, sin botón de cierre. "Escríbenos hoy por Instagram" enlaza a tu Instagram. La cabecera queda justo debajo. |
+| Etiqueta del hero | "Cyber Monday · 50 % de descuento", encima del titular. |
+| Tarjeta en Precios | "Web para restaurante" con 400 € tachado, 200 € en grande y "Pago único · Oferta de hoy". |
+| Botón de la tarjeta | "Pide presupuesto" en `#2563EB`: el más grande de la página y el único de ese color. |
+| Resto de precios | El precio de la tarjeta de Servicios, el de la tabla y el del subtítulo del hero siguen la oferta. El mantenimiento sigue en 25 €. |
+| `promoActive = false` | Desaparecen barra, etiqueta, tachado y "Oferta de hoy"; se muestra "desde 400 €" y la cabecera sube a lo más alto. |
+
+**Probado:** 29 comprobaciones propias de la oferta (medidas exactas de la barra, color, texto, posición fija, orden de la etiqueta, tachado, tamaños, botón más grande, el interruptor `promoActive = false` y que los números salen de `CONFIG`), más las 28 funcionales y 13 de pulido de antes, HTML válido, Lighthouse 100/100/100/100 y sin errores con la política de seguridad real.
+
+**Dos cosas que no coinciden exactamente con lo que pediste:**
+- **Barra de 14 px en móvil (menos de 480 px).** A 16 px el texto necesita tres líneas y no cabe en 48 px; con 14 px cabe en dos. En escritorio y tablet es de 16 px.
+- **La tarjeta de oferta es nueva.** La sección de Precios era una tabla comparativa y no había tarjeta de la web para restaurante; la añadí encima de la tabla.
+
+**Cosas a tener en cuenta:**
+- **La oferta no caduca sola.** Cuando termine hay que poner `promoActive = false` y publicar. No añadí fecha de fin porque no la pediste.
+- **El 400 € tachado tiene que ser el precio que realmente se aplicaba antes.** En España la publicidad de rebajas exige que el precio anterior sea real. Conviene confirmarlo y, si procede, indicar hasta cuándo dura.
+- **La descripción para buscadores y los datos estructurados siguen en "desde 400 €"** a propósito, para no publicar como precio habitual el de una oferta temporal.
+- **La oferta ya está en `websfgh.netlify.app`** si has publicado: Netlify despliega producción desde la rama de trabajo. Recuerda que el login de equipo de Netlify sigue activo y quien no tenga sesión no la verá.
+
 ## Ruta y cómo previsualizar
 
 - **Proyecto:** `/home/user/blake/blake-networks-v2/`
-- **Último snapshot estable:** `/home/user/blake/blake-networks-v2/snapshots/06-identidad-logo/` (la versión anterior, crema y arcilla, está en `snapshots/05-final/`)
+- **Último snapshot estable:** `/home/user/blake/blake-networks-v2/snapshots/07-cyber-monday/` (sin la oferta: `snapshots/06-identidad-logo/`; versión crema y arcilla: `snapshots/05-final/`)
 
 ```bash
 cd blake-networks-v2
