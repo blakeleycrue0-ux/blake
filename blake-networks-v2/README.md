@@ -21,7 +21,8 @@ css/styles.css      Tokens, base y todas las secciones
 js/main.js          Menú, maqueta con pestañas, aparición al scroll, formulario
 assets/fonts/       Instrument Serif e Instrument Sans (OFL), autohospedadas
 assets/img/         Favicon y dos capturas de proyectos reales (WebP)
-netlify.toml        Cabeceras de seguridad y caché
+(netlify.toml)      Está en la raíz del repositorio: publica esta carpeta, define cabeceras y oculta /snapshots y los .md
+404.html            Página de error
 robots.txt, sitemap.xml
 snapshots/          Copias de cada hito
 ```
@@ -52,7 +53,7 @@ El formulario incluye un campo señuelo antispam (`web`) y límites de longitud.
 
 ## Cabeceras de seguridad
 
-`netlify.toml` define una política CSP estricta. El `sha256` del script en línea de `index.html` (el que añade la clase `js`) debe coincidir: si cambias ese script, recalcula el hash. `connect-src` admite cualquier `https:` para no romper el endpoint del formulario; ciérralo al dominio concreto cuando lo tengas.
+`netlify.toml` (en la raíz del repositorio, no en esta carpeta) define una política CSP estricta. El `sha256` del script en línea de `index.html` (el que añade la clase `js`) debe coincidir: si cambias ese script, recalcula el hash. `connect-src` admite cualquier `https:` para no romper el endpoint del formulario; ciérralo al dominio concreto cuando lo tengas.
 
 ## Comprobaciones usadas
 

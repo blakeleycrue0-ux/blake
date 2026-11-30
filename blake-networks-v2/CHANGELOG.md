@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## Publicación (tras fusionar la PR 1)
+- `netlify.toml` movido a la raíz del repositorio con `publish = "blake-networks-v2"`, para que Netlify publique la v2 en vez de la web anterior sin tocar los ajustes del panel.
+- Redirecciones que devuelven 404 para `/snapshots/*` y `/*.md` (documentación interna).
+- Añadida `404.html`.
+
 Registro de cambios de Blake Networks v2. Cada hito tiene copia en `snapshots/`.
 
 ## Hito 5 · Pulido y revisión (`snapshots/05-final/`)

@@ -1,7 +1,22 @@
-# Configuración de Netlify (solo se aplica al desplegar; no se ha desplegado nada)
+# Configuración de Netlify para Blake Networks v2.
+# Está en la raíz del repositorio para que Netlify la lea sin tocar los ajustes del panel.
 [build]
-  publish = "."
+  # La web vive en esta subcarpeta; el resto del repositorio (web anterior, documentación) no se publica.
+  publish = "blake-networks-v2"
   # Sin paso de compilación: es HTML, CSS y JavaScript sin dependencias.
+
+# Carpetas y documentos internos que no deben verse en la web pública.
+[[redirects]]
+  from = "/snapshots/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/*.md"
+  to = "/404.html"
+  status = 404
+  force = true
 
 [[headers]]
   for = "/*"
