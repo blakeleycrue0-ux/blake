@@ -20,4 +20,4 @@ Si cambias un precio o el texto de la barra, cámbialo en los dos sitios.
 
 El resto de textos (servicios, proyectos, etc.) se editan directamente en `index.html`.
 Los colores y tamaños están como variables al inicio de `css/styles.css`.
-Las imágenes, si las hay, van en `assets/`.
+`assets/` contiene dos capturas reales de las webs de Femenino Santa Ponsa CF y Universal Grass (usadas en el hero y en Trabajos). Para cambiarlas, sustituye `ffsp.jpg` y `universalgrass.jpg` por otras de 1280 px de ancho.

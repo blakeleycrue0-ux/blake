@@ -1,0 +1,59 @@
+# Blake Networks v2
+
+Web de una página en HTML, CSS y JavaScript sin dependencias ni paso de compilación. Pensada para desplegarse tal cual en Netlify. **No se ha desplegado nada.**
+
+## Previsualizar en local
+
+```bash
+cd blake-networks-v2
+python3 -m http.server 8123
+```
+
+Abre http://127.0.0.1:8123/. Hay que usar un servidor (no abrir `index.html` con doble clic) porque las fuentes se precargan con CORS.
+
+## Estructura
+
+```
+index.html          Página principal
+aviso-legal.html    Texto provisional (noindex hasta que esté revisado)
+privacidad.html     Texto provisional (noindex hasta que esté revisado)
+css/styles.css      Tokens, base y todas las secciones
+js/main.js          Menú, maqueta con pestañas, aparición al scroll, formulario
+assets/fonts/       Instrument Serif e Instrument Sans (OFL), autohospedadas
+assets/img/         Favicon y dos capturas de proyectos reales (WebP)
+netlify.toml        Cabeceras de seguridad y caché
+robots.txt, sitemap.xml
+snapshots/          Copias de cada hito
+```
+
+## Qué editar y dónde
+
+- **Textos:** directamente en `index.html`. El contenido de referencia está en `CONTENIDO.md`.
+- **Marcadores `[PENDIENTE]`:** búscalos con `grep -n "PENDIENTE" *.html`. Cada uno es un dato real que falta (precio del paquete B, dominio, forma de pago, IVA, foto y nombre, casos, textos legales, email).
+- **Colores, tipografía, espaciado:** variables al inicio de `css/styles.css` (`:root`). El sistema está explicado en `DIRECCION.md`.
+- **Instagram y email:** bloque `CONFIG` al inicio de `js/main.js`. Con `email` vacío se muestra el marcador `[PENDIENTE]`; con valor, aparece como enlace `mailto:` en el bloque de contacto y en el pie.
+- **Dominio:** la URL canónica, Open Graph, `sitemap.xml`, `robots.txt` y el JSON-LD usan `https://websfgh.netlify.app/`. Si cambia el dominio, sustitúyelo en esos cuatro sitios.
+
+## Conectar el formulario
+
+Ahora el formulario funciona en **modo de prueba**: valida y muestra un aviso, pero no envía nada, porque `CONFIG.formEndpoint` está vacío. Cuando decidas dónde recibirlo, rellena `formEndpoint` (y `formFormat`) en `js/main.js`:
+
+**Opción A · Netlify Forms (la más simple, sin código de servidor).**
+1. Añade `data-netlify="true" name="presupuesto"` a la etiqueta `<form id="form">` de `index.html` y un campo oculto `<input type="hidden" name="form-name" value="presupuesto">`.
+2. En `js/main.js`: `formEndpoint: "/"` y `formFormat: "urlencoded"`.
+3. Al desplegar, Netlify detecta el formulario y guarda los envíos en su panel. Cuidado: Netlify Forms es un servicio de terceros; hay que mencionarlo en la política de privacidad.
+
+**Opción B · Supabase.** Solo si ya tienes un proyecto.
+1. Crea una tabla `solicitudes` (nombre, contacto, tipo, presupuesto, mensaje, creado). Activa Row Level Security y una política que permita **solo `insert`** al rol anónimo.
+2. `formEndpoint: "https://TU-PROYECTO.supabase.co/rest/v1/solicitudes"`, `formFormat: "json"`.
+3. Para enviar la cabecera `apikey` hay que usar una pequeña función intermedia (Edge Function) que reciba el formulario y lo inserte: no pongas claves en el código de la web.
+
+El formulario incluye un campo señuelo antispam (`web`) y límites de longitud. Antes de recibir datos reales, completa `privacidad.html`.
+
+## Cabeceras de seguridad
+
+`netlify.toml` define una política CSP estricta. El `sha256` del script en línea de `index.html` (el que añade la clase `js`) debe coincidir: si cambias ese script, recalcula el hash. `connect-src` admite cualquier `https:` para no romper el endpoint del formulario; ciérralo al dominio concreto cuando lo tengas.
+
+## Comprobaciones usadas
+
+Pruebas automáticas con Playwright (formulario, pestañas, menú, anclas, sin JS, movimiento reducido, áreas táctiles) y Lighthouse 13.6 sobre servidor local. Resultados en `INFORME.md`.
