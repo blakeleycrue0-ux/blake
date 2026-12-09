@@ -14,9 +14,10 @@ Abre http://127.0.0.1:8123/. Hay que usar un servidor (no abrir `index.html` con
 ## Estructura
 
 ```
-index.html          Página principal
-aviso-legal.html    Texto provisional (noindex hasta que esté revisado)
-privacidad.html     Texto provisional (noindex hasta que esté revisado)
+index.html          Página principal en inglés (idioma por defecto)
+es/index.html       Página principal en español
+privacy.html, legal-notice.html          Textos legales en inglés (noindex)
+es/privacidad.html, es/aviso-legal.html  Textos legales en español (noindex)
 css/styles.css      Tokens, base y todas las secciones
 js/main.js          Menú, titular en cascada, movimiento con el puntero, aparición al scroll, formulario
 assets/fonts/       Manrope (OFL), autohospedada
@@ -29,29 +30,28 @@ snapshots/          Copias de cada hito
 
 ## Qué editar y dónde
 
-- **Textos:** directamente en `index.html`. El contenido de referencia está en `CONTENIDO.md`.
+- **Textos:** directamente en `index.html` (inglés) y `es/index.html` (español). El contenido de referencia está en `CONTENIDO.md`.
 - **Datos que faltan:** la web ya no muestra marcadores. El paquete para negocio local dice "Presupuesto a medida" hasta que haya un precio "desde" (se cambia en `index.html`, en la tarjeta y en la tabla). Los textos legales son genéricos: faltan los datos fiscales del titular (ver `INFORME.md`).
 - **Colores, tipografía, espaciado:** variables al inicio de `css/styles.css` (`:root`). El sistema, con la medida de contraste, está en `DIRECCION.md`.
 - **Logo:** las siete elipses están definidas una vez como símbolo SVG al inicio de `index.html` (`#logo-mark`) y se reutilizan. En el hero y en la sección de contacto hay copias animadas.
 - **Instagram y email:** bloque `CONFIG` al inicio de `js/main.js`. Con `email` vacío no se muestra ningún email; con valor, aparece como enlace `mailto:` en el bloque de contacto y en el pie.
 - **Dominio:** la URL canónica, Open Graph, `sitemap.xml`, `robots.txt` y el JSON-LD usan `https://websfgh.netlify.app/`. Si cambia el dominio, sustitúyelo en esos cuatro sitios.
 
-## Oferta Cyber Monday
+## Idiomas: inglés y español
 
-Se controla desde `CONFIG` en `js/main.js`:
+Hay **una página por idioma**, no un texto que cambia con JavaScript: así se ve completa sin JS, los buscadores indexan los dos idiomas y los lectores de pantalla leen cada página con su acento.
 
-```js
-promoActive: true,      // false = desaparece toda la oferta
-precioOriginal: 400,
-precioOferta: 200,
-mantenimiento: 25       // sin descuento
-```
+| Idioma | Página | Legal |
+| --- | --- | --- |
+| Inglés (por defecto) | `/` (`index.html`) | `/privacy.html`, `/legal-notice.html` |
+| Español | `/es/` (`es/index.html`) | `/es/privacidad.html`, `/es/aviso-legal.html` |
 
-- **Con `promoActive: true`:** barra azul fija arriba (48 px, no se puede cerrar), etiqueta "Cyber Monday · 50 % de descuento" encima del titular, y en Precios una tarjeta de la web para restaurante con el precio original tachado, el de oferta en grande, "Pago único · Oferta de hoy" y el botón "Pide presupuesto" en azul de acento. El precio de la tarjeta de Servicios, el de la tabla y el del subtítulo del hero también siguen la oferta.
-- **Con `promoActive: false`:** la barra, la etiqueta, el precio tachado y "Oferta de hoy" desaparecen y se muestra "desde" + `precioOriginal`. La cabecera sube a lo más alto de la página.
-- Los textos de la barra y de la etiqueta ("50 %", "Cyber Monday") están en `index.html`; si cambias el descuento o la fecha, cámbialos ahí (busca `data-promo`).
-- **La oferta no caduca sola:** hay que poner `promoActive: false` cuando termine.
-- La descripción para buscadores y los datos estructurados siguen diciendo "desde 400 €" (precio normal). Es intencionado: así no se publican como precio habitual los 200 € de una oferta temporal.
+- **Cambiar de idioma:** el botón "Español" / "English" de la cabecera (y del menú móvil). Recuerda la elección: quien elige español entra por `/` y llega a `/es/`. Los enlaces directos a `/es/` nunca se redirigen. Si cambias de idioma estando en una sección (por ejemplo `#pricing`), llegas a la misma sección (`#precios`).
+- **Mantenerlas a la vez:** cada cambio de texto hay que hacerlo en **las dos páginas** (`index.html` y `es/index.html`). Tienen la misma estructura, así que se compara fácil. Los textos que escribe el JavaScript (errores del formulario, "Menu"/"Menú", formato de precios) están en el objeto `STR` de `js/main.js`.
+- **Anclas:** en inglés son `#services`, `#clients`, `#pricing`, `#faq`, `#quote`; en español `#servicios`, `#clientes`, `#precios`, `#preguntas`, `#presupuesto`.
+- **SEO:** cada página tiene su título, descripción, `canonical` y `hreflang` (en, es y x-default), y el `sitemap.xml` lista las dos. La dirección base es `https://blakenetworks.eu`; si cambia, sustitúyela en `index.html`, `es/index.html`, `sitemap.xml` y `robots.txt`.
+- **Un tercer idioma:** copia `es/index.html` a `de/index.html` (por ejemplo), traduce, añade su `hreflang` en todas las páginas y el idioma en `STR`.
+- **Precios:** `CONFIG.precioDesde` y `CONFIG.mantenimiento` en `js/main.js` se muestran con el formato de cada idioma (`from €400` / `desde 400 €`).
 
 ## Conectar el formulario
 

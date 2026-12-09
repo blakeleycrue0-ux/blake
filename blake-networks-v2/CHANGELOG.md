@@ -1,5 +1,16 @@
 # CHANGELOG
 
+## Sin oferta, en inglés y con cambio a español (`snapshots/09-ingles-espanol/`)
+- Quitada la oferta Cyber Monday: barra, etiqueta, tarjeta de oferta, precio tachado y el azul de oferta. Precios otra vez "desde 400 €" y 25 € al mes.
+- La web ahora son dos páginas: inglés en `/` (por defecto) y español en `/es/`, con botón de idioma en la cabecera y en el menú móvil.
+- El idioma elegido se recuerda; el cambio conserva la sección en la que estás (`#pricing` ↔ `#precios`).
+- Cada página con su `lang`, título, descripción, `canonical`, `hreflang` y JSON-LD; `sitemap.xml` con las dos y direcciones base `https://blakenetworks.eu`.
+- Textos del JavaScript (errores del formulario, menú, formato de precios) por idioma; el envío del formulario incluye `idioma`.
+- Textos legales en inglés (`/privacy.html`, `/legal-notice.html`) y en español (`/es/...`). La 404 es bilingüe.
+- Objetivo táctil del enlace "FAQ" del menú ampliado a 44 px.
+- Margen de la máscara del titular ampliado para que no recorte los descendentes ("y", "g").
+- Medido: 70 comprobaciones de idioma, 13 de pulido por idioma, contraste real (197 textos en inglés y 196 en español en escritorio, 0 bajo el mínimo), Lighthouse 100/100/100/100 en las dos páginas y móvil/escritorio, HTML válido en 7 páginas y sin errores con la política de seguridad real.
+
 ## Sin proyectos de clientes, con "más de 100 clientes" (`snapshots/08-sin-proyectos/`)
 - Quitados de la web los dos proyectos de clientes: capturas del hero, sección "Trabajo", nombres y enlaces. También de las instantáneas y de los documentos.
 - Hero: en lugar de las ventanas con capturas, un "+100" muy grande con "clientes ya tienen su web hecha por Blake Networks".

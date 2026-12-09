@@ -1,6 +1,7 @@
 /* ==========================================================================
    Blake Networks v2 · JavaScript
    La web se ve completa sin JS; esto solo añade mejoras.
+   El idioma lo marca <html lang="en|es">: hay una página por idioma (/ y /es/).
    ========================================================================== */
 
 /* ----- Configuración editable ----- */
@@ -12,12 +13,9 @@ const CONFIG = {
   instagram: "https://www.instagram.com/blake.networks/",
   email: "", // Vacío = no se muestra el email
 
-  // Oferta Cyber Monday. Con promoActive = false desaparecen la barra, la etiqueta,
-  // el precio tachado y "Oferta de hoy", y se muestra "desde" + precioOriginal.
-  promoActive: true,
-  precioOriginal: 400,
-  precioOferta: 200,
-  mantenimiento: 25 // sin descuento
+  // Precios en euros. Se muestran con el formato de cada idioma (€400 / 400 €).
+  precioDesde: 400,
+  mantenimiento: 25
 };
 
 (function () {
@@ -25,19 +23,69 @@ const CONFIG = {
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var LANG = document.documentElement.lang === "es" ? "es" : "en";
 
-  /* ----- Oferta y precios desde CONFIG (se aplica lo primero para no mostrar valores viejos) ----- */
-  (function applyPromo() {
-    var on = CONFIG.promoActive === true;
-    var orig = Number(CONFIG.precioOriginal), oferta = Number(CONFIG.precioOferta), mant = Number(CONFIG.mantenimiento);
-    var fmt = function (n) { return n.toLocaleString("es-ES") + " €"; };
-    document.documentElement.classList.toggle("no-promo", !on);
-    $$("[data-promo]").forEach(function (el) { if (on) { el.hidden = false; } else { el.remove(); } });
+  /* ----- Textos que escribe el JavaScript, por idioma ----- */
+  var STR = {
+    en: {
+      menu: "Menu", close: "Close", sending: "Sending…", from: "from ",
+      errName: "Tell us your name.",
+      errContact: "Enter a valid email or a phone number with at least 9 digits.",
+      errType: "Choose the type of business.",
+      errBudget: "Choose an option.",
+      errPrivacy: "We need you to accept the privacy policy.",
+      review: "Check the highlighted fields.",
+      testMode: "Test mode: the form isn't connected yet. Nothing has been sent.",
+      failed: "We couldn't send it. Try again or message us on Instagram."
+    },
+    es: {
+      menu: "Menú", close: "Cerrar", sending: "Enviando…", from: "desde ",
+      errName: "Dinos tu nombre.",
+      errContact: "Escribe un email válido o un teléfono de al menos 9 cifras.",
+      errType: "Elige el tipo de negocio.",
+      errBudget: "Elige una opción.",
+      errPrivacy: "Necesitamos que aceptes la política de privacidad.",
+      review: "Revisa los campos marcados.",
+      testMode: "Modo de prueba: el formulario todavía no está conectado. No se ha enviado nada.",
+      failed: "No se ha podido enviar. Inténtalo de nuevo o escríbenos por Instagram."
+    }
+  }[LANG];
+
+  /* ----- Idioma: anclas equivalentes y preferencia guardada ----- */
+  var ES_TO_EN = { inicio: "home", servicios: "services", proceso: "process", clientes: "clients", precios: "pricing", preguntas: "faq", presupuesto: "quote", contenido: "content" };
+  var EN_TO_ES = {};
+  Object.keys(ES_TO_EN).forEach(function (k) { EN_TO_ES[ES_TO_EN[k]] = k; });
+  function otherHash() {
+    var h = location.hash.replace("#", "");
+    var map = LANG === "en" ? EN_TO_ES : ES_TO_EN;
+    return map[h] ? "#" + map[h] : "";
+  }
+  function savedLang() { try { return localStorage.getItem("bn-lang"); } catch (e) { return null; } }
+  function saveLang(l) { try { localStorage.setItem("bn-lang", l); } catch (e) { /* sin almacenamiento: no pasa nada */ } }
+
+  // Quien eligió español entra por "/" y llega a "/es/". Los enlaces directos a /es/ no se tocan.
+  if (LANG === "en" && (location.pathname === "/" || location.pathname === "/index.html") && savedLang() === "es") {
+    location.replace("/es/" + otherHash());
+    return;
+  }
+  var langLink = $(".lang");
+  if (langLink) {
+    langLink.addEventListener("click", function () {
+      saveLang(langLink.getAttribute("data-lang"));
+      langLink.setAttribute("href", langLink.getAttribute("href").split("#")[0] + otherHash());
+    });
+  }
+
+  /* ----- Precios desde CONFIG, con el formato de cada idioma ----- */
+  (function applyPrices() {
+    var desde = Number(CONFIG.precioDesde), mant = Number(CONFIG.mantenimiento);
+    var fmt = function (n) {
+      return LANG === "es" ? n.toLocaleString("es-ES") + " €" : "€" + n.toLocaleString("en-GB");
+    };
     $$("[data-price]").forEach(function (el) {
       var kind = el.getAttribute("data-price"), txt = null;
-      if (kind === "old" && isFinite(orig)) txt = fmt(orig);
-      else if (kind === "now") { if (on && isFinite(oferta)) txt = fmt(oferta); else if (isFinite(orig)) txt = "desde " + fmt(orig); }
-      else if (kind === "from") { var v = on ? oferta : orig; if (isFinite(v)) txt = fmt(v); }
+      if (kind === "label" && isFinite(desde)) txt = STR.from + fmt(desde);
+      else if (kind === "value" && isFinite(desde)) txt = fmt(desde);
       else if (kind === "maint" && isFinite(mant)) txt = fmt(mant) + (el.getAttribute("data-suffix") || "");
       if (txt !== null) el.textContent = txt;
     });
@@ -79,7 +127,7 @@ const CONFIG = {
     nav.classList.toggle("is-open", open);
     document.body.classList.toggle("menu-open", open);
     btn.setAttribute("aria-expanded", String(open));
-    btn.querySelector(".menu-btn__label").textContent = open ? "Cerrar" : "Menú";
+    btn.querySelector(".menu-btn__label").textContent = open ? STR.close : STR.menu;
     if (open) { var f = $("a", nav); if (f) f.focus(); }
   }
   btn.addEventListener("click", function () { setMenu(!nav.classList.contains("is-open")); });
@@ -95,10 +143,10 @@ const CONFIG = {
   var onMq = function () { if (!mq.matches) setMenu(false); };
   if (mq.addEventListener) mq.addEventListener("change", onMq); else mq.addListener(onMq);
 
-  /* ----- Movimiento con el puntero: el logo y las ventanas se desplazan un poco.
+  /* ----- Movimiento con el puntero: el logo se desplaza un poco.
      Solo en dispositivos con ratón y sin preferencia de movimiento reducido. ----- */
   if (!reduceMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-    ["#inicio", "#presupuesto"].forEach(function (sel) {
+    [".hero", ".section--dark"].forEach(function (sel) {
       var el = $(sel); if (!el) return;
       var raf = 0, nx = 0, ny = 0;
       el.addEventListener("pointermove", function (e) {
@@ -115,7 +163,7 @@ const CONFIG = {
   /* ----- Aparición al hacer scroll (14 px y opacidad, 480 ms), con cascada en las listas.
      Respaldo: si el observador no actúa en 1,5 s, se muestra todo. ----- */
   var reveals = $$("[data-reveal]");
-  [".packages", ".steps", ".works", ".price-notes"].forEach(function (sel) {
+  [".packages", ".steps", ".price-notes"].forEach(function (sel) {
     var g = $(sel); if (!g) return;
     $$("[data-reveal]", g).forEach(function (el, i) { el.style.setProperty("--delay", (i * 90) + "ms"); });
   });
@@ -139,16 +187,16 @@ const CONFIG = {
     var submitLabel = submitBtn.textContent;
     submitBtn.disabled = false;
     var rules = {
-      nombre: function (v) { return v.trim().length >= 2 ? "" : "Dinos tu nombre."; },
+      nombre: function (v) { return v.trim().length >= 2 ? "" : STR.errName; },
       contacto: function (v) {
         v = v.trim();
         var email = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
         var phone = /^\d{9,15}$/.test(v.replace(/[\s().+-]/g, ""));
-        return email || phone ? "" : "Escribe un email válido o un teléfono de al menos 9 cifras.";
+        return email || phone ? "" : STR.errContact;
       },
-      tipo: function (v) { return v ? "" : "Elige el tipo de negocio."; },
-      presupuesto: function (v) { return v ? "" : "Elige una opción."; },
-      privacidad: function (v, el) { return el.checked ? "" : "Necesitamos que aceptes la política de privacidad."; }
+      tipo: function (v) { return v ? "" : STR.errType; },
+      presupuesto: function (v) { return v ? "" : STR.errBudget; },
+      privacidad: function (v, el) { return el.checked ? "" : STR.errPrivacy; }
     };
     var names = Object.keys(rules);
     function check(name) {
@@ -171,7 +219,7 @@ const CONFIG = {
     }
     function setSending(on) {
       submitBtn.disabled = on;
-      submitBtn.textContent = on ? "Enviando…" : submitLabel;
+      submitBtn.textContent = on ? STR.sending : submitLabel;
       submitBtn.setAttribute("aria-busy", String(on));
       form.classList.toggle("is-sending", on);
     }
@@ -181,12 +229,12 @@ const CONFIG = {
       notice.hidden = true;
       if (form.elements.web.value) { showDone(); return; } // bot: se finge éxito y no se envía
       var bad = names.filter(function (n) { return !check(n); });
-      if (bad.length) { say("error", "Revisa los campos marcados."); form.elements[bad[0]].focus(); return; }
-      if (!CONFIG.formEndpoint) { say("info", "Modo de prueba: el formulario todavía no está conectado. No se ha enviado nada."); return; }
+      if (bad.length) { say("error", STR.review); form.elements[bad[0]].focus(); return; }
+      if (!CONFIG.formEndpoint) { say("info", STR.testMode); return; }
       var data = {
         nombre: form.elements.nombre.value.trim(), contacto: form.elements.contacto.value.trim(),
         tipo: form.elements.tipo.value, presupuesto: form.elements.presupuesto.value,
-        mensaje: form.elements.mensaje.value.trim(), privacidad: true
+        mensaje: form.elements.mensaje.value.trim(), privacidad: true, idioma: LANG
       };
       var headers, body;
       if (CONFIG.formFormat === "urlencoded") {
@@ -201,7 +249,7 @@ const CONFIG = {
       setSending(true);
       fetch(CONFIG.formEndpoint, { method: "POST", headers: headers, body: body, signal: ctl ? ctl.signal : undefined })
         .then(function (r) { if (!r.ok) throw new Error("http " + r.status); showDone(); })
-        .catch(function () { say("error", "No se ha podido enviar. Inténtalo de nuevo o escríbenos por Instagram."); })
+        .catch(function () { say("error", STR.failed); })
         .then(function () { window.clearTimeout(timer); setSending(false); });
     });
   }

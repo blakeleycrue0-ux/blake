@@ -12,6 +12,36 @@ Los clientes de los dos proyectos que se mostraban no quieren que se comparta su
 
 ---
 
+## Sin oferta Cyber Monday e inglés por defecto con cambio a español
+
+El cliente pidió quitar la oferta Cyber Monday y que la web esté en inglés con opción de cambiar a español.
+
+55. **La oferta Cyber Monday se ha quitado entera:** barra superior, etiqueta del hero, tarjeta de oferta en Precios, precio tachado, azul de oferta (`#2563EB`) y su botón. Los precios vuelven a ser "desde 400 €" y "25 € al mes". Se eliminó también el código que la controlaba (`promoActive` y los precios de oferta en `CONFIG`).
+56. **Dos páginas reales, no un texto que cambia con JavaScript:** inglés en `/` y español en `/es/`. Motivos: se ven completas sin JS, los buscadores indexan los dos idiomas (cada uno con `canonical` y `hreflang`), los lectores de pantalla usan la pronunciación correcta (`lang`) y no hay parpadeo de idioma. El precio es mantener los textos en dos archivos; el README explica cómo.
+57. **Inglés por defecto,** como se pidió. No se detecta el idioma del navegador: quien llega sin haber elegido nunca ve español salvo que lo pida.
+58. **El botón de idioma muestra el idioma al que cambias, escrito en ese idioma** ("Español" en la página inglesa, "English" en la española). Está en el menú de la cabecera y en el menú móvil. Funciona como un enlace normal, así que va sin JavaScript.
+59. **Se recuerda la elección** (`localStorage`, `bn-lang`). Solo se usa para llevar a quien eligió español de `/` a `/es/`. Los enlaces directos a `/es/` nunca se redirigen, y si el navegador bloquea el almacenamiento no pasa nada. Al cambiar de idioma estando en una sección se llega a la sección equivalente.
+60. **Anclas traducidas** (`#pricing` en inglés, `#precios` en español), para que las direcciones se lean en el idioma de cada página.
+61. **Traducción propia del contenido,** con el mismo tono directo y en segunda persona ("you"). Se generó desde el español con un diccionario que obliga a que cada frase exista, y una comprobación automática busca español residual en la página inglesa. Las palabras "café/cafés" llevan tilde en inglés y se aceptan. Conviene que una persona nativa la lea antes de dar la web por buena.
+62. **El formulario conserva los nombres de campo en español** (`nombre`, `contacto`, `tipo`, `presupuesto`, `mensaje`) en los dos idiomas para que el destino reciba siempre las mismas claves, y añade `idioma` ("en" o "es") para saber en qué idioma escribió la persona.
+63. **Textos legales en los dos idiomas.** Siguen siendo genéricos y con `noindex`; las traducciones no sustituyen la revisión de una persona experta (ver `INFORME.md`).
+64. **Dirección base `https://blakenetworks.eu`** en `canonical`, `hreflang`, Open Graph, JSON-LD, `sitemap.xml` y `robots.txt`: es el sitio principal que aparece en Netlify. Antes apuntaban a `websfgh.netlify.app`. **[Confirmar]** que es el dominio definitivo.
+65. **La 404 es bilingüe** (inglés con enlace a español), porque Netlify la sirve en cualquier ruta inexistente y no sabe en qué idioma estaba la persona.
+
+---
+
+## Sin proyectos de clientes y "más de 100 clientes"
+
+Los clientes de los dos proyectos que se mostraban no quieren que se comparta su trabajo. El cliente (titular del negocio) pidió quitarlos y destacar que ha trabajado con más de 100 clientes.
+
+50. **La web ya no muestra ningún proyecto ni cliente concreto.** Se quitaron las capturas del hero y la sección "Trabajo". También se borraron las imágenes de la web, de las instantáneas y de los documentos (nombres y enlaces).
+51. **"Más de 100 clientes" es un dato que aporta el titular,** que confirma que es cierto. Yo no puedo comprobarlo. Aparece en el hero (el "+100" grande), en la sección "Clientes", en la descripción para buscadores y en Open Graph. Si en algún momento hay que justificarlo ante un cliente o un organismo, conviene tener a mano el listado.
+52. **Sección "Trabajo" sustituida por "Clientes":** un bloque oscuro con "Más de 100 clientes ya tienen su web" y el "+100" en grande, y el botón de presupuesto. La navegación pasa de "Trabajo" a "Clientes" y el segundo botón del hero, de "Ver trabajos" a "Ver precios".
+53. **El texto no dice dónde están los clientes ni de qué sector.** El titular solo dijo que son más de 100; "Negocios de todo tipo" es lo más específico que puedo afirmar.
+54. **Lo que no he tocado:** la web antigua de la raíz del repositorio y el historial de Git siguen conteniendo los nombres y las capturas. El repositorio es público. Para que dejen de ser visibles hay que hacerlo privado (y, si se quiere borrar del historial, reescribirlo, algo que no hago sin permiso). Ver `INFORME.md`.
+
+---
+
 ## Oferta Cyber Monday
 
 El cliente pidió una oferta visible y prioritaria. Decisiones:
