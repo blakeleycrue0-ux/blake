@@ -136,7 +136,7 @@
 
   <main id="contenido">
     <!-- ============ HERO ============ -->
-    <section class="hero" id="inicio" aria-labelledby="hero-titulo">
+    <section class="hero" id="inicio" data-parallax aria-labelledby="hero-titulo">
       <div class="hero__bg" aria-hidden="true">
         <svg class="hero__mark" viewBox="0 0 310 370" focusable="false">
           <g class="mk mk1"><ellipse cx="97.6" cy="113.3" rx="102.6" ry="62.1" transform="rotate(57.2 97.6 113.3)"/></g>
@@ -174,8 +174,18 @@
       </div>
     </section>
 
+    <!-- Fila de logos de clientes: se muestra solo si hay logos en CONFIG.clientLogos (js/main.js) -->
+    <section class="logos" id="logos" aria-labelledby="logos-title" hidden>
+      <div class="container">
+        <div class="logos__panel">
+          <p class="logos__title" id="logos-title">Algunos de los negocios para los que hemos hecho la web</p>
+          <ul class="logos__list"></ul>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ SERVICIOS ============ -->
-    <section class="section" id="servicios" aria-labelledby="servicios-titulo">
+    <section class="section section--aqua" id="servicios" aria-labelledby="servicios-titulo">
       <div class="container">
         <div class="section-head" data-reveal>
           <p class="eyebrow">Servicios</p>
@@ -184,10 +194,10 @@
         </div>
 
         <div class="packages">
-          <article class="pack pack--main on-dark" data-reveal>
-            <svg class="pack__mark" viewBox="0 0 310 370" aria-hidden="true"><use href="#logo-mark"/></svg>
+          <article class="pack pack--main folder folder--dark on-dark" data-reveal>
+            <p class="folder__tab">Para restaurantes, bares y cafeterías</p>
+            <span class="folder__deco" aria-hidden="true"><svg class="pack__mark" viewBox="0 0 310 370" aria-hidden="true"><use href="#logo-mark"/></svg></span>
             <header class="pack__head">
-              <p class="pack__tag">Para restaurantes, bares y cafeterías</p>
               <h3>Web para restaurante</h3>
               <p class="pack__price"><span class="price" data-price="label">desde 400&nbsp;€</span><span class="pack__terms"><span>Pago único</span> <span aria-hidden="true">·</span> <span>Plazo orientativo: 2 a 3 semanas</span></span></p>
             </header>
@@ -216,9 +226,9 @@
             <a class="btn btn--primary" href="#presupuesto">Pide presupuesto</a>
           </article>
 
-          <article class="pack pack--side" data-reveal>
+          <article class="pack pack--side folder folder--light" data-reveal>
+            <p class="folder__tab">Para tiendas, talleres, clínicas y servicios</p>
             <header class="pack__head">
-              <p class="pack__tag">Para tiendas, talleres, clínicas y servicios</p>
               <h3>Web para negocio local</h3>
               <p class="pack__price"><span class="price price--text">Presupuesto a medida</span><span class="pack__terms">Plazo orientativo: 2 a 4 semanas</span></p>
             </header>
@@ -240,9 +250,9 @@
             <a class="btn btn--ghost" href="#presupuesto">Pide presupuesto</a>
           </article>
 
-          <article class="pack pack--strip" data-reveal>
+          <article class="pack pack--strip folder folder--light" data-reveal>
+            <p class="folder__tab">Opcional, después de publicar</p>
             <div class="strip__title">
-              <p class="pack__tag">Opcional, después de publicar</p>
               <h3>Mantenimiento</h3>
             </div>
             <p class="pack__price"><span class="price price--sm" data-price="maint" data-suffix=" / mes">25&nbsp;€ / mes</span></p>
@@ -258,7 +268,7 @@
     </section>
 
     <!-- ============ CÓMO TRABAJAMOS ============ -->
-    <section class="section section--tint" id="proceso" aria-labelledby="proceso-titulo">
+    <section class="section section--dark on-dark" id="proceso" aria-labelledby="proceso-titulo">
       <div class="container proceso">
         <div class="proceso__head" data-reveal>
           <p class="eyebrow">Cómo trabajamos</p>
@@ -266,45 +276,40 @@
           <p class="section-intro">Estos son los plazos orientativos de una web sencilla. Los confirmamos en el presupuesto.</p>
         </div>
         <ol class="steps">
-          <li class="step" data-reveal>
-            <span class="step__n" aria-hidden="true">1</span>
-            <div class="step__body">
-              <div class="step__top"><h3>Hablamos</h3><span class="tag">30 minutos</span></div>
-              <p>Escuchamos qué haces, a quién quieres llegar y qué quieres que pase cuando alguien entre en tu web.</p>
-              <p class="step__you"><b>Tú:</b> cuéntanos tu negocio y enséñanos webs que te gusten y que no.</p>
-            </div>
+          <li class="step folder folder--glass" data-reveal>
+            <p class="folder__tab">30 minutos</p>
+            <span class="step__n" aria-hidden="true">01</span>
+            <h3>Hablamos</h3>
+            <p>Escuchamos qué haces, a quién quieres llegar y qué quieres que pase cuando alguien entre en tu web.</p>
+            <p class="step__you"><b>Tú:</b> cuéntanos tu negocio y enséñanos webs que te gusten y que no.</p>
           </li>
-          <li class="step" data-reveal>
-            <span class="step__n" aria-hidden="true">2</span>
-            <div class="step__body">
-              <div class="step__top"><h3>Presupuesto cerrado</h3><span class="tag">1 a 2 días</span></div>
-              <p>Te enviamos por escrito qué incluye, cuánto cuesta y cuándo estaría lista.</p>
-              <p class="step__you"><b>Tú:</b> aceptas o pides cambios.</p>
-            </div>
+          <li class="step folder folder--glass" data-reveal>
+            <p class="folder__tab">1 a 2 días</p>
+            <span class="step__n" aria-hidden="true">02</span>
+            <h3>Presupuesto cerrado</h3>
+            <p>Te enviamos por escrito qué incluye, cuánto cuesta y cuándo estaría lista.</p>
+            <p class="step__you"><b>Tú:</b> aceptas o pides cambios.</p>
           </li>
-          <li class="step" data-reveal>
-            <span class="step__n" aria-hidden="true">3</span>
-            <div class="step__body">
-              <div class="step__top"><h3>Contenido</h3><span class="tag">3 a 7 días</span></div>
-              <p>Recogemos tus textos, tu carta y tus fotos. Si no los tienes, te decimos cómo conseguirlos o los preparamos por un coste acordado.</p>
-              <p class="step__you"><b>Tú:</b> envía lo que tengas, aunque sea por WhatsApp.</p>
-            </div>
+          <li class="step folder folder--glass" data-reveal>
+            <p class="folder__tab">3 a 7 días</p>
+            <span class="step__n" aria-hidden="true">03</span>
+            <h3>Contenido</h3>
+            <p>Recogemos tus textos, tu carta y tus fotos. Si no los tienes, te decimos cómo conseguirlos o los preparamos por un coste acordado.</p>
+            <p class="step__you"><b>Tú:</b> envía lo que tengas, aunque sea por WhatsApp.</p>
           </li>
-          <li class="step" data-reveal>
-            <span class="step__n" aria-hidden="true">4</span>
-            <div class="step__body">
-              <div class="step__top"><h3>Diseño y desarrollo</h3><span class="tag">1 a 2 semanas</span></div>
-              <p>Diseñamos y programamos la web y te la enseñamos en un enlace privado. Incluye una ronda de cambios.</p>
-              <p class="step__you"><b>Tú:</b> revísala en el móvil y dinos todos los cambios de una vez.</p>
-            </div>
+          <li class="step folder folder--glass" data-reveal>
+            <p class="folder__tab">1 a 2 semanas</p>
+            <span class="step__n" aria-hidden="true">04</span>
+            <h3>Diseño y desarrollo</h3>
+            <p>Diseñamos y programamos la web y te la enseñamos en un enlace privado. Incluye una ronda de cambios.</p>
+            <p class="step__you"><b>Tú:</b> revísala en el móvil y dinos todos los cambios de una vez.</p>
           </li>
-          <li class="step" data-reveal>
-            <span class="step__n" aria-hidden="true">5</span>
-            <div class="step__body">
-              <div class="step__top"><h3>Puesta en marcha</h3><span class="tag">1 a 2 días</span></div>
-              <p>Publicamos en tu dominio, comprobamos que todo funciona y te explicamos cómo pedir cambios.</p>
-              <p class="step__you"><b>Tú:</b> danos acceso a tu dominio o decide registrar uno nuevo.</p>
-            </div>
+          <li class="step folder folder--glass" data-reveal>
+            <p class="folder__tab">1 a 2 días</p>
+            <span class="step__n" aria-hidden="true">05</span>
+            <h3>Puesta en marcha</h3>
+            <p>Publicamos en tu dominio, comprobamos que todo funciona y te explicamos cómo pedir cambios.</p>
+            <p class="step__you"><b>Tú:</b> danos acceso a tu dominio o decide registrar uno nuevo.</p>
           </li>
         </ol>
         <p class="proceso__cta" data-reveal><a class="btn btn--primary" href="#presupuesto">Pide presupuesto</a></p>
@@ -450,7 +455,7 @@
     </section>
 
     <!-- ============ PRESUPUESTO (FORMULARIO) ============ -->
-    <section class="section section--dark on-dark" id="presupuesto" aria-labelledby="presupuesto-titulo">
+    <section class="section section--dark on-dark" id="presupuesto" data-parallax aria-labelledby="presupuesto-titulo">
       <div class="dark__bg" aria-hidden="true">
         <svg class="dark__mark" viewBox="0 0 310 370" focusable="false">
           <g class="mk mk1"><ellipse cx="97.6" cy="113.3" rx="102.6" ry="62.1" transform="rotate(57.2 97.6 113.3)"/></g>

@@ -53,6 +53,15 @@ Hay **una página por idioma**, no un texto que cambia con JavaScript: así se v
 - **Un tercer idioma:** copia `es/index.html` a `de/index.html` (por ejemplo), traduce, añade su `hreflang` en todas las páginas y el idioma en `STR`.
 - **Precios:** `CONFIG.precioDesde` y `CONFIG.mantenimiento` en `js/main.js` se muestran con el formato de cada idioma (`from €400` / `desde 400 €`).
 
+## Logos de clientes
+La tira bajo la portada está oculta. Para activarla, guarda cada logo en `assets/img/` (SVG o WebP, fondo transparente) y añádelo en `js/main.js`:
+
+```js
+clientLogos: [{ name: "Nombre", src: "/assets/img/nombre.svg", url: "https://..." }]
+```
+
+Pon solo logos de clientes que lo hayan permitido por escrito: dos clientes anteriores pidieron no aparecer.
+
 ## Conectar el formulario
 
 Ahora el formulario funciona en **modo de prueba**: valida y muestra un aviso, pero no envía nada, porque `CONFIG.formEndpoint` está vacío. Cuando decidas dónde recibirlo, rellena `formEndpoint` (y `formFormat`) en `js/main.js`:

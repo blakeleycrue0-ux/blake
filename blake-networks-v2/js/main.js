@@ -15,7 +15,12 @@ const CONFIG = {
 
   // Precios en euros. Se muestran con el formato de cada idioma (€400 / 400 €).
   precioDesde: 400,
-  mantenimiento: 25
+  mantenimiento: 25,
+
+  // Logos de clientes bajo el hero. Vacío = la fila no se muestra.
+  // Cada logo: { name: "Nombre del negocio", src: "/assets/logos/nombre.svg", url: "https://…" (opcional) }
+  // Pon solo logos de clientes que hayan dado permiso para aparecer.
+  clientLogos: []
 };
 
 (function () {
@@ -91,6 +96,25 @@ const CONFIG = {
     });
   })();
 
+  /* ----- Fila de logos de clientes: solo si hay logos en CONFIG.clientLogos ----- */
+  (function logosStrip() {
+    var strip = $("#logos");
+    var logos = Array.isArray(CONFIG.clientLogos) ? CONFIG.clientLogos.filter(function (l) { return l && l.src && l.name; }) : [];
+    if (!strip || !logos.length) return;
+    var list = $(".logos__list", strip);
+    logos.forEach(function (l) {
+      var li = document.createElement("li"), img = document.createElement("img");
+      img.src = l.src; img.alt = l.name; img.loading = "lazy"; img.height = 32;
+      if (l.url) {
+        var a = document.createElement("a");
+        a.href = l.url; a.target = "_blank"; a.rel = "noopener";
+        a.appendChild(img); li.appendChild(a);
+      } else { li.appendChild(img); }
+      list.appendChild(li);
+    });
+    strip.hidden = false;
+  })();
+
   /* ----- Titular del hero: cada palabra con su índice para entrar en cascada ----- */
   var title = $(".hero__title");
   if (title && !reduceMotion) {
@@ -146,8 +170,7 @@ const CONFIG = {
   /* ----- Movimiento con el puntero: el logo se desplaza un poco.
      Solo en dispositivos con ratón y sin preferencia de movimiento reducido. ----- */
   if (!reduceMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-    [".hero", ".section--dark"].forEach(function (sel) {
-      var el = $(sel); if (!el) return;
+    $$("[data-parallax]").forEach(function (el) {
       var raf = 0, nx = 0, ny = 0;
       el.addEventListener("pointermove", function (e) {
         var r = el.getBoundingClientRect();

@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## Carpetas de cristal y tira de logos (`snapshots/10-carpetas/`)
+- Servicios y proceso rediseñados como carpetas de cristal esmerilado con pestaña (referencia: la imagen oscura con tarjetas translúcidas). Servicios sobre fondo aguamarina; proceso sobre fondo oscuro con cinco carpetas numeradas y el tiempo en la pestaña.
+- Tira de logos de clientes bajo la portada (referencia: la fila de logos del portfolio minimalista). Está oculta hasta que se rellene `CONFIG.clientLogos` en `js/main.js`; no hay logos inventados.
+- Corregido que las pestañas del proceso se descolocaran (regla `.step > p` con más peso que la pestaña).
+- Medido: 70 comprobaciones de idioma, pulido por idioma, contraste 0 bajo el mínimo (los números 01-05 son decorativos y se excluyen), tira probada con logos falsos solo en el test.
+
+
 ## Sin oferta, en inglés y con cambio a español (`snapshots/09-ingles-espanol/`)
 - Quitada la oferta Cyber Monday: barra, etiqueta, tarjeta de oferta, precio tachado y el azul de oferta. Precios otra vez "desde 400 €" y 25 € al mes.
 - La web ahora son dos páginas: inglés en `/` (por defecto) y español en `/es/`, con botón de idioma en la cabecera y en el menú móvil.

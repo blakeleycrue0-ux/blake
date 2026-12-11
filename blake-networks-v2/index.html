@@ -136,7 +136,7 @@
 
   <main id="content">
     <!-- ============ HERO ============ -->
-    <section class="hero" id="home" aria-labelledby="hero-title">
+    <section class="hero" id="home" data-parallax aria-labelledby="hero-title">
       <div class="hero__bg" aria-hidden="true">
         <svg class="hero__mark" viewBox="0 0 310 370" focusable="false">
           <g class="mk mk1"><ellipse cx="97.6" cy="113.3" rx="102.6" ry="62.1" transform="rotate(57.2 97.6 113.3)"/></g>
@@ -174,8 +174,18 @@
       </div>
     </section>
 
+    <!-- Fila de logos de clientes: se muestra solo si hay logos en CONFIG.clientLogos (js/main.js) -->
+    <section class="logos" id="logos" aria-labelledby="logos-title" hidden>
+      <div class="container">
+        <div class="logos__panel">
+          <p class="logos__title" id="logos-title">Some of the businesses we've built websites for</p>
+          <ul class="logos__list"></ul>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ SERVICES ============ -->
-    <section class="section" id="services" aria-labelledby="services-title">
+    <section class="section section--aqua" id="services" aria-labelledby="services-title">
       <div class="container">
         <div class="section-head" data-reveal>
           <p class="eyebrow">Services</p>
@@ -184,10 +194,10 @@
         </div>
 
         <div class="packages">
-          <article class="pack pack--main on-dark" data-reveal>
-            <svg class="pack__mark" viewBox="0 0 310 370" aria-hidden="true"><use href="#logo-mark"/></svg>
+          <article class="pack pack--main folder folder--dark on-dark" data-reveal>
+            <p class="folder__tab">For restaurants, bars and cafés</p>
+            <span class="folder__deco" aria-hidden="true"><svg class="pack__mark" viewBox="0 0 310 370" aria-hidden="true"><use href="#logo-mark"/></svg></span>
             <header class="pack__head">
-              <p class="pack__tag">For restaurants, bars and cafés</p>
               <h3>Restaurant website</h3>
               <p class="pack__price"><span class="price" data-price="label">from €400</span><span class="pack__terms"><span>One-time payment</span> <span aria-hidden="true">·</span> <span>Estimated time: 2 to 3 weeks</span></span></p>
             </header>
@@ -216,9 +226,9 @@
             <a class="btn btn--primary" href="#quote">Get a quote</a>
           </article>
 
-          <article class="pack pack--side" data-reveal>
+          <article class="pack pack--side folder folder--light" data-reveal>
+            <p class="folder__tab">For shops, workshops, clinics and services</p>
             <header class="pack__head">
-              <p class="pack__tag">For shops, workshops, clinics and services</p>
               <h3>Local business website</h3>
               <p class="pack__price"><span class="price price--text">Custom quote</span><span class="pack__terms">Estimated time: 2 to 4 weeks</span></p>
             </header>
@@ -240,9 +250,9 @@
             <a class="btn btn--ghost" href="#quote">Get a quote</a>
           </article>
 
-          <article class="pack pack--strip" data-reveal>
+          <article class="pack pack--strip folder folder--light" data-reveal>
+            <p class="folder__tab">Optional, after launch</p>
             <div class="strip__title">
-              <p class="pack__tag">Optional, after launch</p>
               <h3>Maintenance</h3>
             </div>
             <p class="pack__price"><span class="price price--sm" data-price="maint" data-suffix=" / month">€25 / month</span></p>
@@ -258,7 +268,7 @@
     </section>
 
     <!-- ============ HOW WE WORK ============ -->
-    <section class="section section--tint" id="process" aria-labelledby="process-title">
+    <section class="section section--dark on-dark" id="process" aria-labelledby="process-title">
       <div class="container proceso">
         <div class="proceso__head" data-reveal>
           <p class="eyebrow">How we work</p>
@@ -266,45 +276,40 @@
           <p class="section-intro">These are the estimated times for a simple website. We confirm them in the quote.</p>
         </div>
         <ol class="steps">
-          <li class="step" data-reveal>
-            <span class="step__n" aria-hidden="true">1</span>
-            <div class="step__body">
-              <div class="step__top"><h3>We talk</h3><span class="tag">30 minutes</span></div>
-              <p>We listen to what you do, who you want to reach and what you want to happen when someone visits your website.</p>
-              <p class="step__you"><b>You:</b> tell us about your business and show us websites you like and don't like.</p>
-            </div>
+          <li class="step folder folder--glass" data-reveal>
+            <p class="folder__tab">30 minutes</p>
+            <span class="step__n" aria-hidden="true">01</span>
+            <h3>We talk</h3>
+            <p>We listen to what you do, who you want to reach and what you want to happen when someone visits your website.</p>
+            <p class="step__you"><b>You:</b> tell us about your business and show us websites you like and don't like.</p>
           </li>
-          <li class="step" data-reveal>
-            <span class="step__n" aria-hidden="true">2</span>
-            <div class="step__body">
-              <div class="step__top"><h3>Fixed quote</h3><span class="tag">1 to 2 days</span></div>
-              <p>We send you in writing what's included, what it costs and when it would be ready.</p>
-              <p class="step__you"><b>You:</b> accept or ask for changes.</p>
-            </div>
+          <li class="step folder folder--glass" data-reveal>
+            <p class="folder__tab">1 to 2 days</p>
+            <span class="step__n" aria-hidden="true">02</span>
+            <h3>Fixed quote</h3>
+            <p>We send you in writing what's included, what it costs and when it would be ready.</p>
+            <p class="step__you"><b>You:</b> accept or ask for changes.</p>
           </li>
-          <li class="step" data-reveal>
-            <span class="step__n" aria-hidden="true">3</span>
-            <div class="step__body">
-              <div class="step__top"><h3>Content</h3><span class="tag">3 to 7 days</span></div>
-              <p>We collect your text, your menu and your photos. If you don't have them, we tell you how to get them or prepare them for an agreed cost.</p>
-              <p class="step__you"><b>You:</b> send what you have, even over WhatsApp.</p>
-            </div>
+          <li class="step folder folder--glass" data-reveal>
+            <p class="folder__tab">3 to 7 days</p>
+            <span class="step__n" aria-hidden="true">03</span>
+            <h3>Content</h3>
+            <p>We collect your text, your menu and your photos. If you don't have them, we tell you how to get them or prepare them for an agreed cost.</p>
+            <p class="step__you"><b>You:</b> send what you have, even over WhatsApp.</p>
           </li>
-          <li class="step" data-reveal>
-            <span class="step__n" aria-hidden="true">4</span>
-            <div class="step__body">
-              <div class="step__top"><h3>Design and development</h3><span class="tag">1 to 2 weeks</span></div>
-              <p>We design and build the website and show it to you on a private link. One round of changes is included.</p>
-              <p class="step__you"><b>You:</b> review it on your phone and tell us all the changes at once.</p>
-            </div>
+          <li class="step folder folder--glass" data-reveal>
+            <p class="folder__tab">1 to 2 weeks</p>
+            <span class="step__n" aria-hidden="true">04</span>
+            <h3>Design and development</h3>
+            <p>We design and build the website and show it to you on a private link. One round of changes is included.</p>
+            <p class="step__you"><b>You:</b> review it on your phone and tell us all the changes at once.</p>
           </li>
-          <li class="step" data-reveal>
-            <span class="step__n" aria-hidden="true">5</span>
-            <div class="step__body">
-              <div class="step__top"><h3>Launch</h3><span class="tag">1 to 2 days</span></div>
-              <p>We publish on your domain, check that everything works and explain how to ask for changes.</p>
-              <p class="step__you"><b>You:</b> give us access to your domain or decide to register a new one.</p>
-            </div>
+          <li class="step folder folder--glass" data-reveal>
+            <p class="folder__tab">1 to 2 days</p>
+            <span class="step__n" aria-hidden="true">05</span>
+            <h3>Launch</h3>
+            <p>We publish on your domain, check that everything works and explain how to ask for changes.</p>
+            <p class="step__you"><b>You:</b> give us access to your domain or decide to register a new one.</p>
           </li>
         </ol>
         <p class="proceso__cta" data-reveal><a class="btn btn--primary" href="#quote">Get a quote</a></p>
@@ -450,7 +455,7 @@
     </section>
 
     <!-- ============ QUOTE (FORM) ============ -->
-    <section class="section section--dark on-dark" id="quote" aria-labelledby="quote-title">
+    <section class="section section--dark on-dark" id="quote" data-parallax aria-labelledby="quote-title">
       <div class="dark__bg" aria-hidden="true">
         <svg class="dark__mark" viewBox="0 0 310 370" focusable="false">
           <g class="mk mk1"><ellipse cx="97.6" cy="113.3" rx="102.6" ry="62.1" transform="rotate(57.2 97.6 113.3)"/></g>

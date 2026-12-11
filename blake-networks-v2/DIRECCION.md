@@ -103,3 +103,6 @@ Easing único: `cubic-bezier(0.2, 0.7, 0.2, 1)`. **Eliminado:** scroll suave, pa
 - Dos capturas reales de proyectos, en WebP.
 - Sin fotos de stock, sin personas sonrientes, sin iconos de IA.
 - **Sin marcadores `[PENDIENTE]` ni webs de ejemplo:** se quitaron de la interfaz.
+
+## Carpetas de cristal
+Servicios y proceso usan una forma única: carpeta con pestaña, borde claro de 1 px, desenfoque de 16 px y sombra suave. Variantes: clara (sobre aguamarina), oscura (pack principal) y cristal (proceso sobre fondo oscuro). El movimiento se limita a elevar 4 px al pasar el ratón; sin efectos automáticos.

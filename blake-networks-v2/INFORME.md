@@ -86,6 +86,13 @@ Abre http://127.0.0.1:8123/ (inglés) y http://127.0.0.1:8123/es/ (español). Ha
 | Baja | Lighthouse se midió contra un servidor local; los tiempos reales dependerán de Netlify. |
 | Baja | No pude abrir `blakenetworks.eu` ni el enlace de Instagram desde aquí. |
 
+## Última actualización: carpetas y logos
+
+- Servicios y proceso ahora son carpetas de cristal con pestaña, como en tu segunda imagen de referencia.
+- Hay una tira de logos de clientes bajo la portada, como en la primera imagen. Está oculta porque no tengo ningún logo: no he inventado ninguno.
+- Para activarla necesito los logos y los nombres, y confirmar que esos clientes dejan mostrarlos (con los dos anteriores no fue posible). Instrucciones en `README.md`, sección "Logos de clientes".
+- Comprobado: idiomas, pulido, contraste (0 fallos) y la tira con logos falsos solo en una prueba. No he visto las animaciones en movimiento ni probado Safari/Firefox.
+
 ## Cambios hechos en el entorno de trabajo
 
 Para visitar webs de referencia creé un entorno personal llamado `blake` asociado a este repositorio y ajusté su lista de dominios permitidos dos veces. Puedes revisarlo o borrarlo en la configuración de entornos de Claude Code. No se guardó ninguna credencial.

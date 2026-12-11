@@ -132,3 +132,9 @@ Decisiones que tomé sin preguntar, con su motivo. Las que dependen de un dato d
 ## Imágenes
 
 29. **WebP a 960 px de ancho** para las dos capturas. En pantallas muy densas se verán algo blandas porque ya son capturas de otras webs; la solución buena es pedir a los clientes capturas de mayor resolución o hacer nuevas a 2x.
+
+## Carpetas y logos
+
+66. **Carpetas de cristal** con `backdrop-filter` y un respaldo opaco para navegadores sin soporte. La pestaña lleva el dato corto (público o duración).
+67. **Tira de logos vacía por defecto.** Solo se muestra si `CONFIG.clientLogos` tiene entradas `{name, src, url?}`. Motivo: dos clientes anteriores no quisieron aparecer, así que solo se ponen logos con permiso por escrito.
+68. **Los números 01-05 del proceso son decorativos** (`aria-hidden`), por eso quedan fuera de la medición de contraste.
